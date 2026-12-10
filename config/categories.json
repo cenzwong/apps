@@ -1,0 +1,12 @@
+[
+  { "id": "transport", "name": "Transport" },
+  { "id": "finance", "name": "Finance" },
+  { "id": "property", "name": "Property" },
+  { "id": "engineering", "name": "Engineering" },
+  { "id": "utilities", "name": "Utilities" },
+  { "id": "travel", "name": "Travel" },
+  { "id": "food-lifestyle", "name": "Food & Lifestyle" },
+  { "id": "uk-living", "name": "UK Living" },
+  { "id": "productivity", "name": "Productivity" },
+  { "id": "experiments", "name": "Experiments" }
+]

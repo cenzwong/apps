@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "my-new-app",
+  "name": "My New App",
+  "description": "A short, useful description of what this application does.",
+  "entry": "index.html",
+  "categories": ["utilities"],
+  "tags": ["example"],
+  "type": "utility",
+  "language": "en",
+  "status": "experimental",
+  "icon": "sparkles"
+}

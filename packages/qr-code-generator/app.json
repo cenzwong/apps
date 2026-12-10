@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "qr-code-generator",
+  "name": "QRlink",
+  "description": "Create a QR code from text and share the encoded content through a reusable link.",
+  "entry": "index.html",
+  "categories": [
+    "utilities"
+  ],
+  "type": "converter",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/qr-code-generator.html",
+  "legacyPaths": [
+    "/tools/tools/qr-code-generator.html"
+  ],
+  "icon": "qr-code"
+}

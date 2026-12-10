@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "gps-speedometer",
+  "name": "GPS Speedometer and Telemetry",
+  "description": "Track speed, trip distance, heading and motion using browser location and motion sensors, with a desktop simulation mode.",
+  "entry": "index.html",
+  "categories": [
+    "transport"
+  ],
+  "type": "dashboard",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/tree/main/tools/gps-speedometer",
+  "legacyPaths": [
+    "/tools/tools/gps-speedometer/"
+  ],
+  "icon": "gauge"
+}

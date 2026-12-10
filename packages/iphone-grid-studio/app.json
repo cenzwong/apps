@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "iphone-grid-studio",
+  "name": "iPhone Landscape Grid Studio",
+  "description": "Arrange and preview a custom iPhone home screen layout on a landscape grid.",
+  "entry": "index.html",
+  "categories": [
+    "utilities"
+  ],
+  "type": "visualization",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/iphone-grid-studio.html",
+  "legacyPaths": [
+    "/tools/tools/iphone-grid-studio.html"
+  ],
+  "icon": "layout-grid"
+}

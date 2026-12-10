@@ -1,0 +1,30 @@
+{
+  "destinationBase": "https://cenzwong.github.io/apps/",
+  "routes": [
+    { "repository": "tools", "path": "tools/ev-petrol-price-converter.html", "appId": "ev-petrol-price-converter", "oldPath": "/tools/tools/ev-petrol-price-converter.html" },
+    { "repository": "tools", "path": "tools/fuel-economy-converter.html", "appId": "fuel-economy-converter", "oldPath": "/tools/tools/fuel-economy-converter.html" },
+    { "repository": "tools", "path": "tools/fuel-trip-cost-calculator.html", "appId": "fuel-trip-cost-calculator", "oldPath": "/tools/tools/fuel-trip-cost-calculator.html" },
+    { "repository": "tools", "path": "tools/google2applemap.html", "appId": "google-to-apple-maps", "oldPath": "/tools/tools/google2applemap.html" },
+    { "repository": "tools", "path": "tools/petrol-station-optimizer.html", "appId": "petrol-station-optimizer", "oldPath": "/tools/tools/petrol-station-optimizer.html" },
+    { "repository": "tools", "path": "tools/uk-tax-salary-visualiser.html", "appId": "uk-tax-salary-visualiser", "oldPath": "/tools/tools/uk-tax-salary-visualiser.html" },
+    { "repository": "tools", "path": "tools/spark-sizing-calculator.html", "appId": "spark-sizing-calculator", "oldPath": "/tools/tools/spark-sizing-calculator.html" },
+    { "repository": "tools", "path": "tools/iphone-grid-studio.html", "appId": "iphone-grid-studio", "oldPath": "/tools/tools/iphone-grid-studio.html" },
+    { "repository": "tools", "path": "tools/qr-code-generator.html", "appId": "qr-code-generator", "oldPath": "/tools/tools/qr-code-generator.html" },
+    { "repository": "tools", "path": "tools/wheel-of-names.html", "appId": "wheel-of-names", "oldPath": "/tools/tools/wheel-of-names.html" },
+    { "repository": "invest-tools", "path": "app/optionflow/index.html", "appId": "optionflow", "oldPath": "/invest-tools/app/optionflow/" },
+    { "repository": "invest-tools", "path": "app/Range-Trading-Hub/index.html", "appId": "range-trading-hub", "oldPath": "/invest-tools/app/Range-Trading-Hub/" },
+    { "repository": "invest-tools", "path": "app/Spread-Better-Risk-Advisor/index.html", "appId": "spread-betting-risk-advisor", "oldPath": "/invest-tools/app/Spread-Better-Risk-Advisor/" },
+    { "repository": "web", "path": "eurostay/index.html", "appId": "eurostay", "oldPath": "/web/eurostay/" },
+    { "repository": "web", "path": "laksa-universe/index.html", "appId": "laksa-universe", "oldPath": "/web/laksa-universe/" },
+    { "repository": "web", "path": "evergrate/index.html", "appId": "evergrate", "oldPath": "/web/evergrate/" }
+  ],
+  "retained": [
+    {
+      "repository": "tools",
+      "path": "tools/gps-speedometer/index.html",
+      "appId": "gps-speedometer",
+      "oldPath": "/tools/tools/gps-speedometer/",
+      "reason": "The cache-first service worker can continue serving an installed app's cached entry offline, so replacing this page with a redirect cannot be verified safely. Keep the existing app at its old route."
+    }
+  ]
+}

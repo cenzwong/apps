@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "google-to-apple-maps",
+  "name": "Google to Apple Maps Converter",
+  "description": "Turn a Google Maps link into an Apple Maps destination and preserve shareable route parameters.",
+  "entry": "index.html",
+  "categories": [
+    "transport"
+  ],
+  "type": "converter",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/google2applemap.html",
+  "legacyPaths": [
+    "/tools/tools/google2applemap.html"
+  ],
+  "icon": "map-pinned"
+}

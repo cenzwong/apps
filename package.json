@@ -1,0 +1,30 @@
+{
+  "name": "cenz-apps",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=26.13.1 <27"
+  },
+  "scripts": {
+    "dev": "pnpm run validate && pnpm run stage && astro dev",
+    "validate": "node scripts/validate-packages.mjs",
+    "stage": "node scripts/stage-packages.mjs",
+    "legacy:redirects:check": "node scripts/legacy-redirects.mjs --check",
+    "legacy:redirects:write": "node scripts/legacy-redirects.mjs --write",
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:browser": "playwright test",
+    "test": "pnpm run test:unit && pnpm build && pnpm run test:browser",
+    "build": "pnpm run validate && pnpm run stage && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "ajv": "^8.20.0",
+    "typescript": "~5.9.3"
+  }
+}

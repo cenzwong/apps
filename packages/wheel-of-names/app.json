@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "wheel-of-names",
+  "name": "Wheel of Names",
+  "description": "Create and spin a URL-configurable random picker for names and choices.",
+  "entry": "index.html",
+  "categories": [
+    "utilities"
+  ],
+  "type": "utility",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/wheel-of-names.html",
+  "legacyPaths": [
+    "/tools/tools/wheel-of-names.html"
+  ],
+  "icon": "shuffle"
+}
