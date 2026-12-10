@@ -7,6 +7,13 @@
   "categories": [
     "finance"
   ],
+  "tags": [
+    "spread betting",
+    "risk management",
+    "position size",
+    "trading",
+    "finance"
+  ],
   "type": "calculator",
   "language": "en",
   "sourceUrl": "https://github.com/cenzwong/invest-tools/tree/main/app/Spread-Better-Risk-Advisor",

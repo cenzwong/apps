@@ -7,6 +7,14 @@
   "categories": [
     "transport"
   ],
+  "tags": [
+    "EV",
+    "electric cars",
+    "petrol",
+    "fuel costs",
+    "charging",
+    "running costs"
+  ],
   "type": "calculator",
   "language": "en",
   "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/ev-petrol-price-converter.html",
