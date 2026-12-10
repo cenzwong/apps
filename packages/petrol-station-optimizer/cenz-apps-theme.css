@@ -1,0 +1,437 @@
+/*
+ * Cenz Apps application theme.
+ * This file is copied into each package so every app remains independently deployable.
+ * Keep palette roles aligned with public/styles/catalogue.css.
+ */
+html[data-cenz-theme="catalogue"] {
+  color-scheme: light;
+  --cenz-page: #ffffff;
+  --cenz-surface: #ffffff;
+  --cenz-surface-soft: #f7f8fc;
+  --cenz-text: #181a23;
+  --cenz-muted: #5e6372;
+  --cenz-subtle: #858a98;
+  --cenz-border: #dce0e8;
+  --cenz-border-strong: #cbd0dc;
+  --cenz-accent: #4f46e5;
+  --cenz-accent-hover: #4338ca;
+  --cenz-accent-soft: #efefff;
+  --cenz-shadow: 0 2px 8px rgb(22 25 39 / 4%);
+  --cenz-radius: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html[data-cenz-theme="catalogue"] *,
+html[data-cenz-theme="catalogue"] *::before,
+html[data-cenz-theme="catalogue"] *::after {
+  box-sizing: border-box;
+}
+
+html[data-cenz-theme="catalogue"] body {
+  margin: 0 !important;
+  color: var(--cenz-text) !important;
+  background: var(--cenz-page) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-cenz-theme="catalogue"] body[class] {
+  background: var(--cenz-page) !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+html[data-cenz-theme="catalogue"] :is(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid rgb(79 70 229 / 35%);
+  outline-offset: 2px;
+}
+
+html[data-cenz-theme="catalogue"] :is(h1, h2, h3, h4) {
+  color: var(--cenz-text) !important;
+  font-family: inherit !important;
+  letter-spacing: -0.025em;
+}
+
+html[data-cenz-theme="catalogue"] :is(.text-slate-50, .text-slate-100, .text-slate-200, .text-slate-300, .text-gray-100, .text-gray-200, .text-gray-300, .text-zinc-100, .text-zinc-200) {
+  color: var(--cenz-text) !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(.text-slate-400, .text-slate-500, .text-gray-400, .text-gray-500, .text-zinc-400, .text-zinc-500) {
+  color: var(--cenz-muted) !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(.text-blue-300, .text-blue-400, .text-sky-300, .text-sky-400, .text-indigo-300, .text-indigo-400, .text-purple-300, .text-purple-400) {
+  color: var(--cenz-accent) !important;
+}
+
+html[data-cenz-theme="catalogue"] .text-transparent {
+  color: var(--cenz-text) !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html[data-cenz-theme="catalogue"] .text-white {
+  color: var(--cenz-text) !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(button, a).text-white,
+html[data-cenz-theme="catalogue"] button .text-white,
+html[data-cenz-theme="catalogue"] :is(.btn-primary, .primary, .launch-button) {
+  color: #ffffff !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(.bg-slate-950, .bg-slate-900, .bg-gray-950, .bg-gray-900, .bg-zinc-950, .bg-zinc-900) {
+  background-color: var(--cenz-surface-soft) !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(.bg-slate-800, .bg-slate-700, .bg-gray-800, .bg-gray-700, .bg-zinc-800, .bg-zinc-700) {
+  background-color: var(--cenz-surface) !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(.bg-slate-800\/50, .bg-slate-900\/50, .bg-slate-900\/60, .bg-slate-900\/80, .bg-gray-800\/50, .bg-gray-900\/50),
+html[data-cenz-theme="catalogue"] :is([class~="bg-slate-800/80"], [class~="bg-slate-700/80"], [class~="bg-slate-900/80"]) {
+  background-color: rgb(255 255 255 / 92%) !important;
+}
+
+html[data-cenz-theme="catalogue"] [class~="hover:bg-slate-700"]:hover,
+html[data-cenz-theme="catalogue"] [class~="hover:bg-slate-600"]:hover {
+  background-color: var(--cenz-surface-soft) !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(.border-slate-800, .border-slate-700, .border-gray-800, .border-gray-700, .border-zinc-800, .border-zinc-700) {
+  border-color: var(--cenz-border) !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(.bg-indigo-600, .bg-blue-600, .bg-sky-600, .bg-sky-500, .bg-purple-600, .bg-purple-500, .bg-brand-600) {
+  background-color: var(--cenz-accent) !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(button, a):is(.bg-indigo-600, .bg-blue-600, .bg-sky-600, .bg-sky-500, .bg-purple-600, .bg-purple-500, .bg-brand-600),
+html[data-cenz-theme="catalogue"] :is(button, a)[class~="bg-slate-900"][class~="text-white"] {
+  background-color: var(--cenz-accent) !important;
+  color: #ffffff !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(.bg-indigo-600, .bg-blue-600, .bg-sky-600, .bg-sky-500, .bg-purple-600, .bg-purple-500, .bg-brand-600).text-white,
+html[data-cenz-theme="catalogue"] :is(.bg-indigo-600, .bg-blue-600, .bg-sky-600, .bg-sky-500, .bg-purple-600, .bg-purple-500, .bg-brand-600).text-white :is(h1, h2, h3, h4, .text-white) {
+  color: #ffffff !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(.bg-blue-500\/10, .bg-sky-500\/10, .bg-indigo-500\/10, .bg-purple-500\/10) {
+  background-color: var(--cenz-accent-soft) !important;
+}
+
+html[data-cenz-theme="catalogue"] :is(.card, .glass-card, .glass-panel, .glass-morphism, .panel-card, .metric-card, .chart-card, .info-card) {
+  color: var(--cenz-text);
+  background-color: var(--cenz-surface) !important;
+  border-color: var(--cenz-border) !important;
+  border-radius: var(--cenz-radius) !important;
+  box-shadow: var(--cenz-shadow) !important;
+  backdrop-filter: none;
+}
+
+html[data-cenz-theme="catalogue"] :is(.input-dark, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  color: var(--cenz-text) !important;
+  background-color: var(--cenz-surface) !important;
+  border-color: var(--cenz-border-strong) !important;
+  border-radius: 8px;
+  color-scheme: light;
+}
+
+html[data-cenz-theme="catalogue"] :is(input, select, textarea)::placeholder {
+  color: var(--cenz-subtle);
+  opacity: 1;
+}
+
+html[data-cenz-theme="catalogue"] :is(.input-dark, input, select, textarea):focus {
+  border-color: var(--cenz-accent) !important;
+  box-shadow: 0 0 0 3px rgb(79 70 229 / 14%);
+}
+
+html[data-cenz-theme="catalogue"] button {
+  border-radius: 8px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+html[data-cenz-theme="catalogue"] :is(button, a):focus-visible {
+  z-index: 1;
+}
+
+html[data-cenz-theme="catalogue"] table {
+  border-color: var(--cenz-border);
+}
+
+html[data-cenz-theme="catalogue"] :is(th, td) {
+  border-color: var(--cenz-border);
+}
+
+html[data-cenz-theme="catalogue"] .gradient-bg {
+  background: var(--cenz-page) !important;
+}
+
+/* Bring apps with custom dark palettes into the shared light system. */
+html[data-cenz-app="ev-petrol-price-converter"] {
+  --bg-color: #f7f8fc;
+  --card-bg: #ffffff;
+  --text-main: #181a23;
+  --text-muted: #5e6372;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --border: #dce0e8;
+  --shadow: 0 2px 8px rgb(22 25 39 / 4%);
+}
+
+html[data-cenz-app="evergrate"] {
+  --bg: #f7f8fc;
+  --panel: #ffffff;
+  --panel2: #f7f8fc;
+  --text: #181a23;
+  --muted: #5e6372;
+  --line: #dce0e8;
+  --accent: #4f46e5;
+  --accent2: #4f46e5;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgb(22 25 39 / 4%);
+}
+
+html[data-cenz-app="evergrate"] .site-header,
+html[data-cenz-app="evergrate"] .mobile-nav {
+  background: rgb(255 255 255 / 96%) !important;
+  border-color: var(--cenz-border) !important;
+}
+
+html[data-cenz-app="evergrate"] .nav-toggle {
+  background: var(--cenz-surface-soft) !important;
+  border-color: var(--cenz-border) !important;
+}
+
+html[data-cenz-app="evergrate"] :is(.brand-mark, .btn) {
+  border-color: rgb(79 70 229 / 24%) !important;
+  background: var(--cenz-accent) !important;
+  color: #ffffff !important;
+}
+
+html[data-cenz-app="evergrate"] .btn--ghost {
+  background: var(--cenz-accent-soft) !important;
+  color: var(--cenz-accent) !important;
+}
+
+html[data-cenz-app="evergrate"] .btn:hover {
+  background: var(--cenz-accent-hover) !important;
+}
+
+html[data-cenz-app="evergrate"] .step,
+html[data-cenz-app="evergrate"] .img-card {
+  background: var(--cenz-surface) !important;
+  border-color: var(--cenz-border) !important;
+  box-shadow: var(--cenz-shadow) !important;
+}
+
+html[data-cenz-app="evergrate"] .step-num {
+  color: var(--cenz-accent) !important;
+  background: var(--cenz-accent-soft) !important;
+  border-color: rgb(79 70 229 / 20%) !important;
+}
+
+html[data-cenz-app="evergrate"] .hero-note {
+  background: var(--cenz-surface-soft) !important;
+  border-color: var(--cenz-border) !important;
+}
+
+html[data-cenz-app="fuel-economy-converter"] {
+  --bg: #f7f8fc;
+  --card: #ffffff;
+  --muted: #5e6372;
+  --text: #181a23;
+  --accent: #4f46e5;
+  --accent-2: #4f46e5;
+}
+
+html[data-cenz-app="google-to-apple-maps"] {
+  --bg: #f7f8fc;
+  --text: #181a23;
+  --accent: #4f46e5;
+  --muted: #5e6372;
+}
+
+html[data-cenz-app="gps-speedometer"] {
+  --bg-dark: #f7f8fc;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f7f8fc;
+  --text-main: #181a23;
+  --text-muted: #5e6372;
+  --color-accent: #4f46e5;
+  --color-accent-glow: rgb(79 70 229 / 16%);
+  --border-color: #dce0e8;
+}
+
+html[data-cenz-app="gps-speedometer"] .btn-primary {
+  background: var(--cenz-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 15px rgb(79 70 229 / 18%) !important;
+}
+
+html[data-cenz-app="laksa-universe"] {
+  --bg: #f7f8fc;
+  --panel: #ffffff;
+  --panel-2: #f7f8fc;
+  --text: #181a23;
+  --muted: #5e6372;
+  --line: #dce0e8;
+  --accent: #4f46e5;
+}
+
+html[data-cenz-app="laksa-universe"] .hero-copy {
+  color: var(--cenz-muted) !important;
+}
+
+html[data-cenz-app="laksa-universe"] .hero-note,
+html[data-cenz-app="laksa-universe"] .controls {
+  background: rgb(255 255 255 / 94%) !important;
+  border-color: var(--cenz-border) !important;
+}
+
+html[data-cenz-app="laksa-universe"] .btn {
+  background: var(--cenz-accent) !important;
+  color: #ffffff !important;
+}
+
+html[data-cenz-app="laksa-universe"] .btn.secondary {
+  background: #ffffff !important;
+  color: var(--cenz-text) !important;
+}
+
+html[data-cenz-app="laksa-universe"] :is(.detail-tag, .mini-btn, .lab-panel, .match, .compare) {
+  background: var(--cenz-surface) !important;
+  color: var(--cenz-text) !important;
+  border-color: var(--cenz-border) !important;
+  box-shadow: var(--cenz-shadow);
+}
+
+html[data-cenz-app="laksa-universe"] .detail-tag {
+  background: var(--cenz-accent-soft) !important;
+  color: var(--cenz-accent) !important;
+}
+
+html[data-cenz-app="laksa-universe"] :is(.detail-block h4, .detail-block p, .dish p, .footer) {
+  color: var(--cenz-muted) !important;
+}
+
+html[data-cenz-app="laksa-universe"] .bar {
+  background: var(--cenz-border) !important;
+}
+
+html[data-cenz-app="laksa-universe"] th {
+  background: var(--cenz-surface-soft) !important;
+  color: var(--cenz-muted) !important;
+}
+
+html[data-cenz-app="laksa-universe"] footer {
+  color: var(--cenz-muted) !important;
+  border-color: var(--cenz-border) !important;
+}
+
+html[data-cenz-app="petrol-station-optimizer"] {
+  --bg: #f7f8fc;
+  --card: #ffffff;
+  --panel: #f7f8fc;
+  --text: #181a23;
+  --muted: #5e6372;
+  --border: #dce0e8;
+  --accent: #4f46e5;
+}
+
+html[data-cenz-app="petrol-station-optimizer"] .layout > *,
+html[data-cenz-app="petrol-station-optimizer"] .chart-card {
+  min-width: 0;
+}
+
+html[data-cenz-app="petrol-station-optimizer"] .chart-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+html[data-cenz-app="qr-code-generator"] {
+  --ink: #181a23;
+  --muted: #5e6372;
+  --accent: #4f46e5;
+  --accentDark: #4338ca;
+  --stroke: #dce0e8;
+  --bg: #f7f8fc;
+  --shadow: 0 2px 8px rgb(22 25 39 / 4%);
+}
+
+html[data-cenz-app="range-trading-hub"] {
+  --accent: #4f46e5;
+}
+
+html[data-cenz-app="range-trading-hub"] .tab-active {
+  border-bottom-color: var(--cenz-accent) !important;
+  color: var(--cenz-accent) !important;
+}
+
+html[data-cenz-app="range-trading-hub"] .info-box {
+  background: #ffffff !important;
+  border-left-color: var(--cenz-accent) !important;
+  box-shadow: var(--cenz-shadow) !important;
+}
+
+html[data-cenz-app="range-trading-hub"] .tooltip-text {
+  background: #ffffff !important;
+  color: var(--cenz-text) !important;
+  border: 1px solid var(--cenz-border);
+  box-shadow: var(--cenz-shadow);
+}
+
+html[data-cenz-app="wheel-of-names"] :is(.border-slate-700\/80, .border-slate-800\/80) {
+  border-color: var(--cenz-border) !important;
+}
+
+html[data-cenz-app="spark-sizing-calculator"] :is(#tab-btn-whiteboard, #tab-btn-visualizer, #tab-btn-terminal) {
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  html[data-cenz-app="petrol-station-optimizer"] .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  html[data-cenz-app="range-trading-hub"] header {
+    padding-top: 4.75rem;
+  }
+
+  html[data-cenz-app="range-trading-hub"] header h1 {
+    font-size: clamp(1.7rem, 7vw, 2.25rem);
+  }
+
+  html[data-cenz-app="range-trading-hub"] .tooltip-text {
+    right: 0;
+    left: auto;
+    width: min(220px, calc(100vw - 40px));
+    max-width: calc(100vw - 40px);
+  }
+
+  html[data-cenz-app="spark-sizing-calculator"] :is(#tab-btn-whiteboard, #tab-btn-visualizer, #tab-btn-terminal) {
+    padding-inline: 6px;
+    font-size: 11px;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-cenz-theme="catalogue"] *,
+  html[data-cenz-theme="catalogue"] *::before,
+  html[data-cenz-theme="catalogue"] *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
