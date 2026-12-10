@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-sizing-calculator",
+  "name": "Spark Sizing Whiteboard and Calculator",
+  "description": "Explore Apache Spark executor and cluster sizing with an interactive whiteboard and calculator.",
+  "entry": "index.html",
+  "categories": [
+    "engineering"
+  ],
+  "type": "calculator",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/spark-sizing-calculator.html",
+  "legacyPaths": [
+    "/tools/tools/spark-sizing-calculator.html"
+  ],
+  "icon": "server-cog"
+}

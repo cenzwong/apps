@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "range-trading-hub",
+  "name": "Range Trading Hub",
+  "description": "Analyze range trading strategies and visualize their parameters.",
+  "entry": "index.html",
+  "categories": [
+    "finance"
+  ],
+  "type": "visualization",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/invest-tools/tree/main/app/Range-Trading-Hub",
+  "legacyPaths": [
+    "/invest-tools/app/Range-Trading-Hub/"
+  ],
+  "icon": "chart-no-axes-column"
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "petrol-station-optimizer",
+  "name": "Petrol Station Break-even Calculator",
+  "description": "Compare a nearby petrol station with a cheaper distant station by break-even distance and minimum spend.",
+  "entry": "index.html",
+  "categories": [
+    "transport"
+  ],
+  "type": "calculator",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/petrol-station-optimizer.html",
+  "legacyPaths": [
+    "/tools/tools/petrol-station-optimizer.html"
+  ],
+  "icon": "fuel"
+}

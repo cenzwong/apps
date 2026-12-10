@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+public/*
+!public/styles/
+public/styles/*
+!public/styles/catalogue.css
+test-results/
+playwright-report/

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "eurostay",
+  "name": "EuroStay",
+  "description": "Compare European budget hotel brands and filter them by travel style, price and region.",
+  "entry": "index.html",
+  "categories": [
+    "travel"
+  ],
+  "type": "guide",
+  "sourceUrl": "https://github.com/cenzwong/web/tree/main/eurostay",
+  "legacyPaths": [
+    "/web/eurostay/"
+  ],
+  "icon": "bed-double"
+}

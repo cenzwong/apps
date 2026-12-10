@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "fuel-economy-converter",
+  "name": "Fuel Economy Converter",
+  "description": "Convert between litres per 100 kilometres, UK and US miles per gallon, and kilometres per litre.",
+  "entry": "index.html",
+  "categories": [
+    "transport"
+  ],
+  "type": "converter",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/fuel-economy-converter.html",
+  "legacyPaths": [
+    "/tools/tools/fuel-economy-converter.html"
+  ],
+  "icon": "gauge"
+}

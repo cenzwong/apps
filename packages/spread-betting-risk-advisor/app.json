@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "spread-betting-risk-advisor",
+  "name": "Spread Betting Risk Advisor",
+  "description": "Estimate position size and manage risk for spread betting trades.",
+  "entry": "index.html",
+  "categories": [
+    "finance"
+  ],
+  "type": "calculator",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/invest-tools/tree/main/app/Spread-Better-Risk-Advisor",
+  "legacyPaths": [
+    "/invest-tools/app/Spread-Better-Risk-Advisor/"
+  ],
+  "icon": "calculator"
+}

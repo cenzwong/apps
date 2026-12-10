@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "fuel-trip-cost-calculator",
+  "name": "Fuel Trip Cost Calculator",
+  "description": "Estimate fuel required and trip cost using fuel economy and price inputs.",
+  "entry": "index.html",
+  "categories": [
+    "transport"
+  ],
+  "type": "calculator",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/fuel-trip-cost-calculator.html",
+  "legacyPaths": [
+    "/tools/tools/fuel-trip-cost-calculator.html"
+  ],
+  "icon": "fuel",
+  "featured": true
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "evergrate",
+  "name": "evergrate",
+  "description": "Explore recipes and techniques for using a ceramic plate grater.",
+  "entry": "index.html",
+  "categories": [
+    "food-lifestyle"
+  ],
+  "type": "guide",
+  "language": "zh-Hant",
+  "sourceUrl": "https://github.com/cenzwong/web/tree/main/evergrate",
+  "legacyPaths": [
+    "/web/evergrate/"
+  ],
+  "icon": "chef-hat"
+}

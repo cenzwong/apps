@@ -1,0 +1,15 @@
+[tools]
+node = "26.13.1"
+pnpm = "10.15.0"
+
+[tasks.setup]
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+run = "pnpm dev"
+
+[tasks.build]
+run = "pnpm build"
+
+[tasks.preview]
+run = "pnpm preview"
