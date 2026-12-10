@@ -9,8 +9,10 @@
   },
   "scripts": {
     "dev": "pnpm run validate && pnpm run stage && astro dev",
-    "validate": "node scripts/validate-packages.mjs",
+    "validate": "node scripts/validate-packages.mjs && pnpm run theme:check",
     "stage": "node scripts/stage-packages.mjs",
+    "theme:sync": "node scripts/sync-app-theme.mjs",
+    "theme:check": "node scripts/sync-app-theme.mjs --check",
     "legacy:redirects:check": "node scripts/legacy-redirects.mjs --check",
     "legacy:redirects:write": "node scripts/legacy-redirects.mjs --write",
     "test:unit": "node --test tests/*.test.mjs",
