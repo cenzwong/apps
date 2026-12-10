@@ -7,6 +7,14 @@
   "categories": [
     "finance"
   ],
+  "tags": [
+    "options",
+    "options flow",
+    "trading",
+    "market data",
+    "derivatives",
+    "finance"
+  ],
   "type": "dashboard",
   "language": "en",
   "sourceUrl": "https://github.com/cenzwong/invest-tools/tree/main/app/optionflow",

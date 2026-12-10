@@ -10,6 +10,7 @@ const labels = Object.fromEntries(allCategories.map(category => [category.id, ca
 const categoryIcons = { transport: 'car-front', finance: 'circle-dollar-sign', property: 'house', engineering: 'settings', utilities: 'wrench', travel: 'plane', 'food-lifestyle': 'heart', productivity: 'briefcase', experiments: 'flask-conical' };
 const searchText = app => [app.name, app.description, ...(app.tags ?? []), ...app.categories.map(category => labels[category] ?? category)].join(' ').toLocaleLowerCase();
 const featured = registry.apps.filter(app => app.featured);
+const hasUpdateDates = registry.apps.some(app => Number.isFinite(Date.parse(app.updatedAt ?? '')));
 const number = value => new Intl.NumberFormat('en-GB').format(value);
 ---
 <!doctype html>
@@ -84,12 +85,14 @@ const number = value => new Intl.NumberFormat('en-GB').format(value);
           <h1 id="page-title">Discover</h1>
           <p>Useful things, built for the web.</p>
         </section>
-        <label class="search-box">
+        <div class="search-box" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <span class="visually-hidden">Search applications</span>
-          <input type="search" placeholder="Search applications…" autocomplete="off" data-search />
-          <kbd class="search-hint" aria-hidden="true">⌘ K</kbd>
-        </label>
+          <label class="visually-hidden" for="catalogue-search">Search applications</label>
+          <input id="catalogue-search" type="search" placeholder="Search applications…" autocomplete="off" data-search />
+          <button class="search-hint" type="button" data-palette-open aria-haspopup="dialog" aria-label="Open quick launch">
+            <span>Quick launch</span><kbd>⌘ K</kbd>
+          </button>
+        </div>
         <div class="filter-row mobile-filter-row" role="group" aria-label="Filter applications by category">
           <button class="filter-chip is-selected" type="button" data-category="all" aria-pressed="true">All</button>
           {categories.map(category => <button class="filter-chip" type="button" data-category={category.id} aria-pressed="false">{category.name}</button>)}
@@ -113,12 +116,27 @@ const number = value => new Intl.NumberFormat('en-GB').format(value);
             <h2 id="all-title">All Applications</h2>
             <span class="result-count" data-result-count aria-live="polite" aria-atomic="true">{number(registry.apps.length)} applications</span>
           </div>
+          <div class="catalogue-controls" role="group" aria-label="Catalogue display options">
+            <label class="sort-control">
+              <span>Sort by</span>
+              <select data-sort aria-describedby={!hasUpdateDates ? 'update-sort-note' : undefined}>
+                <option value="catalogue">Catalogue order</option>
+                <option value="name">Name (A–Z)</option>
+                <option value="updated" disabled={!hasUpdateDates} title={!hasUpdateDates ? 'Update dates are not available yet' : undefined}>Recently updated{!hasUpdateDates ? ' (unavailable)' : ''}</option>
+              </select>
+            </label>
+            {!hasUpdateDates && <span id="update-sort-note" class="visually-hidden">Recently updated sorting is unavailable because no application update dates are published yet.</span>}
+            <div class="view-toggle" role="group" aria-label="Application view">
+              <button class="view-button" type="button" data-view="grid" aria-pressed="true">Grid</button>
+              <button class="view-button" type="button" data-view="list" aria-pressed="false">List</button>
+            </div>
+          </div>
           <div class="filter-row" role="group" aria-label="Filter applications by category">
             <button class="filter-chip is-selected" type="button" data-category="all" aria-pressed="true">All</button>
             {categories.map(category => <button class="filter-chip" type="button" data-category={category.id} aria-pressed="false">{category.name}</button>)}
           </div>
           <div class="app-grid" data-app-grid>
-            {registry.apps.map(app => <article class="app-card" data-app-card data-id={app.id} data-category-list={app.categories.join(' ')} data-search-text={searchText(app)}>
+            {registry.apps.map(app => <article class="app-card" data-app-card data-id={app.id} data-name={app.name} data-updated-at={app.updatedAt ?? ''} data-category-list={app.categories.join(' ')} data-search-text={searchText(app)}>
               <a class="app-icon" href={app.url} aria-label={`Launch ${app.name}`}><AppIcon name={app.icon} /></a>
               <div class="card-copy">
                 <h3><a href={app.url}>{app.name}</a></h3>
@@ -142,27 +160,134 @@ const number = value => new Intl.NumberFormat('en-GB').format(value);
         </section>
       </div>
     </main>
+    <dialog class="command-palette" data-command-palette aria-labelledby="command-title" aria-describedby="command-description">
+      <div class="command-panel">
+        <div class="command-heading">
+          <div><h2 id="command-title">Quick launch</h2><p id="command-description">Search apps, descriptions, and tags.</p></div>
+          <button class="icon-button command-close" type="button" data-command-close aria-label="Close quick launch">×</button>
+        </div>
+        <label class="visually-hidden" for="command-search">Search apps and tags</label>
+        <input class="command-search" id="command-search" type="search" placeholder="Type an app, tag, or description…" autocomplete="off" data-command-search />
+        <ul class="command-results" aria-label="Matching applications" data-command-results>
+          {registry.apps.map(app => <li data-command-item data-id={app.id} data-search-text={searchText(app)}>
+            <a class="command-result" href={app.url} data-launch={app.id}>
+              <span class="command-icon"><AppIcon name={app.icon} /></span>
+              <span class="command-copy"><strong>{app.name}</strong><small>{app.description}</small></span>
+              <kbd aria-hidden="true">↵</kbd>
+            </a>
+          </li>)}
+        </ul>
+        <p class="command-empty" data-command-empty hidden>No applications match that search.</p>
+      </div>
+    </dialog>
     <script>
       const searchInput = document.querySelector('[data-search]');
+      const commandPalette = document.querySelector('[data-command-palette]');
+      const commandSearch = document.querySelector('[data-command-search]');
+      const commandItems = [...document.querySelectorAll('[data-command-item]')];
+      const commandEmpty = document.querySelector('[data-command-empty]');
+      const openPaletteButton = document.querySelector('[data-palette-open]');
+      const closePaletteButton = document.querySelector('[data-command-close]');
       const cards = [...document.querySelectorAll('[data-app-card]')];
+      const appGrid = document.querySelector('[data-app-grid]');
+      const appCards = [...appGrid.querySelectorAll('.app-card')];
       const featuredSection = document.querySelector('[data-featured-section]');
       const countOutput = document.querySelector('[data-result-count]');
       const emptyState = document.querySelector('[data-empty-state]');
       const categoryButtons = [...document.querySelectorAll('[data-category]')];
       const libraryButtons = [...document.querySelectorAll('[data-library]')];
       const favouriteButtons = [...document.querySelectorAll('[data-favourite]')];
+      const sortSelect = document.querySelector('[data-sort]');
+      const viewButtons = [...document.querySelectorAll('[data-view]')];
       const sidebar = document.querySelector('#library');
       const menuButton = document.querySelector('[data-menu-open]');
       const closeButton = document.querySelector('[data-menu-close]');
       const mobileNavigation = matchMedia('(max-width: 760px)');
       let activeCategory = 'all';
       let activeLibrary = 'all';
-      const readList = key => {
-        try { const value = JSON.parse(localStorage.getItem(`cenz-apps:${key}`) || '[]'); return Array.isArray(value) ? value : []; }
+      let searchHistoryOpen = false;
+      const categoryIds = new Set(categoryButtons.map(button => button.dataset.category).filter(category => category !== 'all'));
+      const initialURL = new URL(window.location.href);
+      searchInput.value = initialURL.searchParams.get('q') ?? '';
+      const requestedCategory = initialURL.searchParams.get('category');
+      activeCategory = categoryIds.has(requestedCategory) ? requestedCategory : 'all';
+      const appIds = new Set(cards.map(card => card.dataset.id));
+      const readList = (key, limit = appIds.size) => {
+        try {
+          const value = JSON.parse(localStorage.getItem(`cenz-apps:${key}`) || '[]');
+          return Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && appIds.has(id)))].slice(0, limit) : [];
+        }
         catch { return []; }
       };
+      const readPreference = (key, allowedValues, fallback) => {
+        try {
+          const value = localStorage.getItem(`cenz-apps:${key}`);
+          return allowedValues.includes(value) ? value : fallback;
+        } catch { return fallback; }
+      };
+      const savePreference = (key, value) => {
+        try { localStorage.setItem(`cenz-apps:${key}`, value); } catch {}
+      };
       let favourites = new Set(readList('favourites'));
-      let recent = readList('recent');
+      let recent = readList('recent', 20);
+      const availableSorts = [...sortSelect.options].filter(option => !option.disabled).map(option => option.value);
+      let activeSort = readPreference('sort', availableSorts, 'catalogue');
+      let activeView = readPreference('view', ['grid', 'list'], 'grid');
+      sortSelect.value = activeSort;
+      appGrid.classList.toggle('is-list', activeView === 'list');
+      viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === activeView)));
+      const originalOrder = new Map(appCards.map((card, index) => [card, index]));
+      const nameCollator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
+      function sortApps() {
+        const sorted = [...appCards];
+        if (activeSort === 'name') {
+          sorted.sort((a, b) => nameCollator.compare(a.dataset.name, b.dataset.name));
+        } else if (activeSort === 'updated') {
+          sorted.sort((a, b) => {
+            const dateA = Date.parse(a.dataset.updatedAt);
+            const dateB = Date.parse(b.dataset.updatedAt);
+            const hasDateA = Number.isFinite(dateA);
+            const hasDateB = Number.isFinite(dateB);
+            if (hasDateA !== hasDateB) return hasDateA ? -1 : 1;
+            if (hasDateA && dateA !== dateB) return dateB - dateA;
+            return nameCollator.compare(a.dataset.name, b.dataset.name);
+          });
+        } else {
+          sorted.sort((a, b) => originalOrder.get(a) - originalOrder.get(b));
+        }
+        appGrid.append(...sorted);
+      }
+      sortApps();
+      function syncCategoryControls() {
+        categoryButtons.forEach(button => {
+          const selected = button.dataset.category === activeCategory;
+          button.classList.toggle('is-selected', selected);
+          button.setAttribute('aria-pressed', String(selected));
+        });
+      }
+      function updateURL({ push = false } = {}) {
+        const url = new URL(window.location.href);
+        const query = searchInput.value.trim();
+        if (query) url.searchParams.set('q', query); else url.searchParams.delete('q');
+        if (activeCategory !== 'all') url.searchParams.set('category', activeCategory); else url.searchParams.delete('category');
+        const method = push ? 'pushState' : 'replaceState';
+        window.history[method]({ catalogue: true }, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+      function restoreURLState() {
+        const url = new URL(window.location.href);
+        searchHistoryOpen = false;
+        searchInput.value = url.searchParams.get('q') ?? '';
+        const category = url.searchParams.get('category');
+        activeCategory = categoryIds.has(category) ? category : 'all';
+        activeLibrary = 'all';
+        libraryButtons.forEach(button => {
+          const selected = button.dataset.library === 'all';
+          button.classList.toggle('is-active', selected);
+          if (selected) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
+        });
+        syncCategoryControls();
+        render();
+      }
       const themeLabel = document.querySelector('[data-theme-label]');
       const themeButton = document.querySelector('[data-theme-toggle]');
       function updateThemeControl() {
@@ -211,6 +336,7 @@ const number = value => new Intl.NumberFormat('en-GB').format(value);
         countOutput.textContent = `${new Intl.NumberFormat('en-GB').format(visible.size)} ${visible.size === 1 ? 'application' : 'applications'}`;
         emptyState.hidden = visible.size > 0;
       }
+      syncCategoryControls();
       function selectCategory(category) {
         activeCategory = category;
         activeLibrary = 'all';
@@ -219,12 +345,9 @@ const number = value => new Intl.NumberFormat('en-GB').format(value);
           button.classList.toggle('is-active', selected);
           if (selected) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
         });
-        categoryButtons.forEach(button => {
-          const selected = button.dataset.category === category;
-          button.classList.toggle('is-selected', selected);
-          button.setAttribute('aria-pressed', String(selected));
-        });
+        syncCategoryControls();
         render();
+        updateURL({ push: true });
       }
       categoryButtons.forEach(button => button.addEventListener('click', () => {
         selectCategory(button.dataset.category);
@@ -245,12 +368,76 @@ const number = value => new Intl.NumberFormat('en-GB').format(value);
         });
         closeNavigation();
         render();
+        updateURL({ push: true });
       }));
-      searchInput.addEventListener('input', render);
+      sortSelect.addEventListener('change', () => {
+        activeSort = availableSorts.includes(sortSelect.value) ? sortSelect.value : 'catalogue';
+        sortSelect.value = activeSort;
+        savePreference('sort', activeSort);
+        sortApps();
+      });
+      viewButtons.forEach(button => button.addEventListener('click', () => {
+        activeView = button.dataset.view;
+        appGrid.classList.toggle('is-list', activeView === 'list');
+        viewButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        savePreference('view', activeView);
+      }));
+      searchInput.addEventListener('input', () => {
+        if (!searchHistoryOpen) {
+          window.history.pushState({ catalogue: true }, '', window.location.href);
+          searchHistoryOpen = true;
+        }
+        updateURL();
+        render();
+      });
+      searchInput.addEventListener('change', () => { searchHistoryOpen = false; });
+      searchInput.addEventListener('keydown', event => { if (event.key === 'Enter') searchHistoryOpen = false; });
       document.querySelector('[data-clear-filters]').addEventListener('click', () => {
         searchInput.value = '';
         selectCategory('all');
         searchInput.focus();
+      });
+      function updateCommandResults() {
+        const query = commandSearch.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        for (const item of commandItems) {
+          item.hidden = Boolean(query) && !item.dataset.searchText.includes(query);
+          if (!item.hidden) visible++;
+        }
+        commandEmpty.hidden = visible > 0;
+      }
+      function openCommandPalette() {
+        if (commandPalette.open) return;
+        commandSearch.value = '';
+        updateCommandResults();
+        commandPalette.showModal();
+        commandSearch.focus();
+      }
+      openPaletteButton.addEventListener('click', openCommandPalette);
+      closePaletteButton.addEventListener('click', () => commandPalette.close());
+      commandPalette.addEventListener('click', event => {
+        if (event.target === commandPalette) commandPalette.close();
+      });
+      commandPalette.addEventListener('close', () => {
+        commandSearch.value = '';
+        updateCommandResults();
+        openPaletteButton.focus();
+      });
+      commandSearch.addEventListener('input', updateCommandResults);
+      commandSearch.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown') {
+          const first = commandItems.find(item => !item.hidden)?.querySelector('a');
+          if (first) { event.preventDefault(); first.focus(); }
+        }
+      });
+      commandPalette.addEventListener('keydown', event => {
+        if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+        const visibleLinks = commandItems.filter(item => !item.hidden).map(item => item.querySelector('a'));
+        const current = visibleLinks.indexOf(document.activeElement);
+        if (current < 0) return;
+        event.preventDefault();
+        const next = event.key === 'ArrowDown' ? (current + 1) % visibleLinks.length : (current - 1 + visibleLinks.length) % visibleLinks.length;
+        visibleLinks[next].focus();
       });
       favouriteButtons.forEach(button => {
         const update = () => {
@@ -263,14 +450,14 @@ const number = value => new Intl.NumberFormat('en-GB').format(value);
         button.addEventListener('click', () => {
           const id = button.dataset.favourite;
           if (favourites.has(id)) favourites.delete(id); else favourites.add(id);
-          try { localStorage.setItem('cenz-apps:favourites', JSON.stringify([...favourites])); } catch {}
+          savePreference('favourites', JSON.stringify([...favourites]));
           update();
           render();
         });
       });
       document.querySelectorAll('[data-launch]').forEach(link => link.addEventListener('click', () => {
         recent = [link.dataset.launch, ...recent.filter(id => id !== link.dataset.launch)].slice(0, 20);
-        try { localStorage.setItem('cenz-apps:recent', JSON.stringify(recent)); } catch {}
+        savePreference('recent', JSON.stringify(recent));
       }));
       menuButton.addEventListener('click', openNavigation);
       closeButton.addEventListener('click', () => closeNavigation());
@@ -279,13 +466,13 @@ const number = value => new Intl.NumberFormat('en-GB').format(value);
         const current = document.documentElement.dataset.theme;
         const next = current === 'system' ? 'light' : current === 'light' ? 'dark' : 'system';
         document.documentElement.dataset.theme = next;
-        try { localStorage.setItem('cenz-apps:theme', next); } catch {}
+        savePreference('theme', next);
         updateThemeControl();
       });
       document.addEventListener('keydown', event => {
         if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
           event.preventDefault();
-          searchInput.focus();
+          openCommandPalette();
         }
         if (event.key === 'Escape' && document.body.classList.contains('nav-open')) {
           event.preventDefault();
@@ -304,6 +491,7 @@ const number = value => new Intl.NumberFormat('en-GB').format(value);
           }
         }
       });
+      window.addEventListener('popstate', restoreURLState);
       render();
     </script>
   </body>

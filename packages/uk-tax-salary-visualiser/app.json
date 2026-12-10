@@ -8,6 +8,14 @@
     "finance",
     "uk-living"
   ],
+  "tags": [
+    "UK tax",
+    "salary",
+    "take-home pay",
+    "income tax",
+    "National Insurance",
+    "payroll"
+  ],
   "type": "calculator",
   "language": "en",
   "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/uk-tax-salary-visualiser.html",

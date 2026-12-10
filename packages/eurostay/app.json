@@ -7,6 +7,13 @@
   "categories": [
     "travel"
   ],
+  "tags": [
+    "hotels",
+    "accommodation",
+    "Europe",
+    "budget travel",
+    "hotel comparison"
+  ],
   "type": "guide",
   "sourceUrl": "https://github.com/cenzwong/web/tree/main/eurostay",
   "legacyPaths": [
