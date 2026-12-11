@@ -11,7 +11,7 @@ export default defineConfig({
     trace: 'retain-on-failure'
   },
   webServer: {
-    command: 'pnpm exec astro preview --host 127.0.0.1 --port 4323 --strictPort',
+    command: 'node scripts/test-preview-server.mjs',
     url: 'http://127.0.0.1:4323/apps/',
     reuseExistingServer: false,
     timeout: 60_000
