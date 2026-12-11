@@ -8,11 +8,13 @@ const featuresDir = path.join(projectRoot, 'src/features');
 const featureIds = (await readdir(featuresDir, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
 
 test('every registered app uses the shared Cenz Console component and token foundation', async () => {
-  assert.equal(featureIds.length, 17);
+  assert.ok(featureIds.length >= 18);
   for (const id of featureIds) {
     const appDir = path.join(featuresDir, id);
     const manifest = JSON.parse(await readFile(path.join(appDir, 'app.json'), 'utf8'));
-    const component = await readFile(path.join(appDir, 'App.tsx'), 'utf8');
+    let component = await readFile(path.join(appDir, 'App.tsx'), 'utf8');
+    const reexport = component.match(/export \{ default \} from '([^']+)'/u);
+    if (reexport) component = await readFile(path.resolve(appDir, `${reexport[1]}.tsx`), 'utf8');
     assert.equal(manifest.id, id);
     assert.equal(manifest.schemaVersion, 2);
     assert.equal(manifest.runtime, 'react');

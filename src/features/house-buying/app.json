@@ -1,0 +1,1 @@
+{"schemaVersion":2,"id":"house-buying","name":"House Buying Planner","description":"A local-first planning workspace for a home purchase in England.","entry":"App.tsx","categories":["property","finance"],"tags":["home buying","planning"],"type":"workspace","language":"en","status":"experimental","icon":"house","runtime":"react","layout":"workspace"}

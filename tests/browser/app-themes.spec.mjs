@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 const registry = JSON.parse(await readFile(new URL('../../public/registry.json', import.meta.url), 'utf8'));
 
 test('every application route uses the shared semantic theme without legacy stylesheets', async ({ page }) => {
-  expect(registry.apps).toHaveLength(17);
+  expect(registry.apps).toHaveLength(18);
   for (const app of registry.apps) {
     await page.setViewportSize({ width: 1440, height: 900 });
     const response = await page.goto(app.url, { waitUntil: 'domcontentloaded' });

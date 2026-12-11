@@ -17,9 +17,9 @@ test('renders the registry and captures the desktop reference viewport', async (
   await page.setViewportSize({ width: 1536, height: 1024 });
   await page.goto('/apps/');
   await expect(page.getByRole('heading', { name: 'Discover' })).toBeVisible();
-  await expect(page.locator('.app-grid .app-card')).toHaveCount(17);
+  await expect(page.locator('.app-grid .app-card')).toHaveCount(18);
   await expect(page.getByRole('heading', { name: 'Featured' })).toBeVisible();
-  await expect(page.locator('[data-result-count]')).toHaveText('17 applications');
+  await expect(page.locator('[data-result-count]')).toHaveText('18 applications');
   expect(externalRequests).toEqual([]);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('.mobile-filter-row')).toBeHidden();
@@ -46,7 +46,7 @@ test('searches names, descriptions, categories and tags and clears empty results
   await search.fill('nothing-matches-this');
   await expect(page.getByText('No applications found')).toBeVisible();
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.locator('[data-result-count]')).toHaveText('17 applications');
+  await expect(page.locator('[data-result-count]')).toHaveText('18 applications');
 });
 
 test('filters on categories including the multi-category UK tax app', async ({ page }) => {
@@ -54,7 +54,7 @@ test('filters on categories including the multi-category UK tax app', async ({ p
   await waitForConsoleHydration(page);
   const filters = page.getByRole('group', { name: 'Filter applications by category' });
   await filters.getByRole('button', { name: 'Finance' }).click();
-  await expect(page.locator('[data-result-count]')).toHaveText('4 applications');
+  await expect(page.locator('[data-result-count]')).toHaveText('5 applications');
   await filters.getByRole('button', { name: 'UK Living' }).click();
   await expect(page.locator('[data-result-count]')).toHaveText('1 application');
   await expect(page.getByRole('heading', { name: 'UK Tax Salary Visualiser' })).toBeVisible();
@@ -122,7 +122,7 @@ test('keeps catalogue controls usable when browser storage is unavailable', asyn
   await page.getByLabel('Sort by').selectOption('name');
   await page.getByRole('button', { name: 'List' }).click();
   await page.getByRole('button', { name: 'Add Fuel Economy Converter to favourites' }).click();
-  await expect(page.locator('[data-result-count]')).toHaveText('17 applications');
+  await expect(page.locator('[data-result-count]')).toHaveText('18 applications');
   expect(pageErrors).toEqual([]);
 });
 
