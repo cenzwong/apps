@@ -33,7 +33,7 @@ Cenz Technical Console is the shared visual language for the application suite. 
 
 Additional series tokens `chart-1` through `chart-5`, plus `grid-line`, `sidebar` and `code`, are available for visualisations and shell surfaces. Use token utilities such as `bg-card`, `text-muted-foreground`, `border-border` and `text-primary`; feature styles should not introduce product-wide colour literals.
 
-The shared token pairs are checked by `tests/color-contrast.test.mjs`: text pairs must meet 4.5:1 and input outlines, focus rings and chart series must meet 3:1 in both themes. This automated check covers the listed semantic pairs; it is not a complete WCAG audit or assistive-technology certification. Task 024 still includes manual accessibility review of the application flows.
+The shared token pairs are checked by `tests/color-contrast.test.mjs`: text pairs must meet 4.5:1 and input outlines, focus rings and chart series must meet 3:1 in both themes. This automated check covers the listed semantic pairs; it is not a complete WCAG audit or assistive-technology certification. The completed browser review covered responsive layouts, keyboard operation, focus handling and accessible names for the catalogue, with additional app-specific workflow checks recorded in the [migration record](migration.md). No screen-reader session or full WCAG 2.2 AA certification was performed; see the [visual review](visual-review.md) for its exact scope.
 
 ## Type and spacing
 

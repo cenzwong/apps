@@ -2,13 +2,17 @@
 
 Cenz Apps is a static Astro site. Astro generates the GitHub Pages documents and direct `/apps/<id>/` routes; React and strict TypeScript power each application and the shared interactive shell. The published site contains static HTML, CSS, JavaScript and local assets. It has no application server, database or private credentials.
 
+## Toolchain versions
+
+`mise.toml` pins Node.js 26.13.1 and pnpm 10.15.0. The lockfile pins Astro 5.18.2, React 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.5, Biome 2.6.10, Vitest 5.1.2 and Playwright 1.65.2. CI uses the same project-pinned Node and pnpm versions.
+
 ## Registry and routing
 
 Each application has one authoritative version 2 `app.json` beside its implementation in `src/features/<id>/`. `pnpm validate` checks that registry, and Astro builds each manifest into the catalogue metadata and a real static route. Category navigation, search, app details and route generation all consume the generated registry.
 
 Astro mounts the registered feature at its stable `/apps/<id>/` route. Keep assets relative to the application or use `import.meta.env.BASE_URL` so GitHub Pages’ `/apps/` project base continues to work. Native links and static routes are the routing baseline; no client-side router or Pages SPA fallback is required.
 
-Original application sources are preserved under `tests/fixtures/` for regression comparison. They are not read by route generation or deployment. Legacy redirects remain configured in `config/legacy-routes.json`. GPS Speedometer’s service worker and web app manifest are kept under its route in `public/apps/gps-speedometer/`.
+Original application sources are preserved under `tests/fixtures/` for regression comparison. They are not read by route generation or deployment. Legacy redirects remain configured in `config/legacy-routes.json`. GPS Speedometer’s service worker and web app manifest are stored in `public/gps-speedometer/`; Astro publishes them at `/apps/gps-speedometer/manifest.json` and `/apps/gps-speedometer/service-worker.js` under the configured Pages base.
 
 ## Dependency direction
 

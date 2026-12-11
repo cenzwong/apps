@@ -1,3 +1,6 @@
 .starter-app { max-width: 720px; }
 .starter-app h2 { margin: 0; font-size: 20px; }
 .starter-app p { color: var(--muted-foreground); }
+.starter-app-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 20px 0; }
+.starter-app-result { display: block; margin-top: 16px; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .starter-app-fields { grid-template-columns: 1fr; } }

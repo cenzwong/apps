@@ -2126,67 +2126,69 @@ Retain the original handoff as historical context or explicitly mark its superse
 
 The refactoring is complete only when all applicable acceptance criteria are satisfied.
 
+**Status reconciled 2026-12-11:** The implementation criteria below are complete. Evidence is recorded in [TASK-024](../board/done/TASK-024-complete-migration-verification-cleanup.md) and the [migration record](migration.md). This status does not claim complete WCAG certification, screen-reader acceptance, physical-device sensor or offline verification, or independent legal and financial validation.
+
 ### Architecture
 
-- [ ] All in-scope application features use React and TypeScript.
-- [ ] Astro static deployment remains functional.
-- [ ] Shared shadcn/ui components are centrally maintained.
-- [ ] Application business logic is appropriately isolated.
-- [ ] No unnecessary cross-application dependencies exist.
-- [ ] Application routes are generated from validated manifests.
-- [ ] No unnecessary permanent legacy architecture remains.
+- [x] All in-scope application features use React and TypeScript.
+- [x] Astro static deployment remains functional.
+- [x] Shared shadcn/ui components are centrally maintained.
+- [x] Application business logic is appropriately isolated.
+- [x] No unnecessary cross-application dependencies exist.
+- [x] Application routes are generated from validated manifests.
+- [x] No unnecessary permanent legacy architecture remains.
 
 ### Design
 
-- [ ] Technical Console visual identity is consistently applied.
-- [ ] Dark theme is the default for new visitors.
-- [ ] Light and System themes work.
-- [ ] Existing theme preferences are respected.
-- [ ] Shared semantic design tokens are used.
-- [ ] Typography is consistent.
-- [ ] Shared spacing and component sizing are consistent.
-- [ ] Desktop navigation works.
-- [ ] Mobile navigation works.
-- [ ] Standard application layouts are implemented.
-- [ ] Charts and tables follow shared conventions.
-- [ ] UI Playground is available and functional.
+- [x] Technical Console visual identity is consistently applied.
+- [x] Dark theme is the default for new visitors.
+- [x] Light and System themes work.
+- [x] Existing theme preferences are respected.
+- [x] Shared semantic design tokens are used.
+- [x] Typography is consistent.
+- [x] Shared spacing and component sizing are consistent.
+- [x] Desktop navigation works.
+- [x] Mobile navigation works.
+- [x] Standard application layouts are implemented.
+- [x] Charts and tables follow shared conventions.
+- [x] UI Playground is available and functional.
 
 ### Functionality
 
-- [ ] Every existing application is accounted for.
-- [ ] Existing user-facing features are preserved.
-- [ ] Critical calculation outputs remain equivalent.
-- [ ] Existing application URLs remain accessible.
-- [ ] Legacy redirects remain compatible.
-- [ ] Supported query parameters and fragments remain functional.
-- [ ] Storage compatibility is verified.
-- [ ] External dependencies are documented.
-- [ ] Specialised browser and offline behaviour is preserved or limitations are explicitly reported.
+- [x] Every existing application is accounted for.
+- [x] Existing user-facing features are preserved.
+- [x] Critical calculation outputs remain equivalent.
+- [x] Existing application URLs remain accessible.
+- [x] Legacy redirects remain compatible.
+- [x] Supported query parameters and fragments remain functional.
+- [x] Storage compatibility is verified.
+- [x] External dependencies are documented.
+- [x] Specialised browser and offline behaviour is preserved or limitations are explicitly reported.
 
 ### Quality
 
-- [ ] Type checking passes.
-- [ ] Lint checks pass.
-- [ ] Unit tests pass.
-- [ ] Regression tests pass.
-- [ ] Production build passes.
-- [ ] Browser tests pass.
-- [ ] Desktop screenshots are captured.
-- [ ] Mobile screenshots are captured.
-- [ ] Accessibility issues are addressed or documented.
-- [ ] No unexplained runtime errors remain.
-- [ ] No known broken application routes remain.
+- [x] Type checking passes.
+- [x] Lint checks pass.
+- [x] Unit tests pass.
+- [x] Regression tests pass.
+- [x] Production build passes.
+- [x] Browser tests pass.
+- [x] Desktop screenshots are captured.
+- [x] Mobile screenshots are captured.
+- [x] Accessibility issues are addressed or documented.
+- [x] No unexplained runtime errors remain.
+- [x] No known broken application routes remain.
 
 ### Documentation
 
-- [ ] AGENTS.md is updated.
-- [ ] Architecture documentation is updated.
-- [ ] Design system documentation is updated.
-- [ ] Application authoring documentation is updated.
-- [ ] Migration inventory is complete.
-- [ ] Deployment documentation is accurate.
-- [ ] Known limitations are documented.
-- [ ] Existing delivery tracking is updated.
+- [x] AGENTS.md is updated.
+- [x] Architecture documentation is updated.
+- [x] Design system documentation is updated.
+- [x] Application authoring documentation is updated.
+- [x] Migration inventory is complete.
+- [x] Deployment documentation is accurate.
+- [x] Known limitations are documented.
+- [x] Existing delivery tracking is updated.
 
 ---
 

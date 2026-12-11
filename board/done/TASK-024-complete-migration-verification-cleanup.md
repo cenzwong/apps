@@ -31,6 +31,14 @@ Verify every app and compatibility route, capture screenshots, document limitati
 - PR [#7](https://github.com/cenzwong/apps/pull/7) merged to `main` as `2769a31` on 2026-12-11. Main CI and the Pages deployment run both completed successfully.
 - Live `https://cenzwong.github.io/apps/` shows the 17-app catalogue. All 17 registry routes returned HTTP 200. GPS Speedometer’s live demo opened; its manifest and service-worker files returned HTTP 200, and its worker activated and controlled the page at the expected app scope.
 
+## Final audit update — 2026-12-11
+
+- GitHub Actions on main revision `0523ddec767331a9922d3e33c5ea0d24d8810d14`: CI run [#20](https://github.com/cenzwong/apps/actions/runs/48854137213) and Pages deployment run [#8](https://github.com/cenzwong/apps/actions/runs/48854137165) both succeeded.
+- A live browser pass confirmed all 17 new app routes rendered their expected titles and content, all 16 redirectable legacy URLs reached their mapped destinations, and the original GPS Speedometer URL remained available. The new GPS manifest and worker assets loaded; the browser console recorded no errors.
+- A fresh local `pnpm build` after this audit generated 19 static routes from 17 validated app manifests, and `pnpm typecheck` passed. The build-size snapshot is recorded in `docs/migration.md`.
+- Final local recheck: `pnpm lint` passed across 142 files; `pnpm test:unit` passed 60 checks (8 Node and 52 Vitest, including the starter test example); `pnpm test:browser --workers=1` passed all 49 browser checks.
+- These results cover web routes and browser automation. They do not establish physical GPS/motion behavior, device permissions, assistive-technology acceptance, real QR scanning or independent validation of tax/investment assumptions.
+
 ## Verification boundary
 
 Physical GPS and motion sensors, device permissions, wake lock and live-device offline startup; real QR scanning; assistive-technology use; clipboard permissions; and external-service behavior were not established by desktop browser automation. The salary and investment models retain source assumptions and were not independently reviewed as legal or financial advice.
