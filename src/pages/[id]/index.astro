@@ -11,6 +11,9 @@ const { app } = Astro.props;
 <ConsoleLayout title={app.name} description={app.description} appId={app.id}>
   <div id="feature-root" data-app-id={app.id}><p>Loading application…</p></div>
   <noscript>This application requires JavaScript.</noscript>
+  {app.offline && <script is:inline define:vars={{ serviceWorkerUrl: `${import.meta.env.BASE_URL}${app.id}/service-worker.js`, serviceWorkerScope: `${import.meta.env.BASE_URL}${app.id}/` }}>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register(serviceWorkerUrl, { scope: serviceWorkerScope }).catch(error => console.warn('Offline support could not be registered.', error));
+  </script>}
   <script>
     import { createElement, type ComponentType } from 'react';
     import { createRoot } from 'react-dom/client';

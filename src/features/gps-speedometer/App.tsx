@@ -42,10 +42,6 @@ export default function GpsSpeedometer() {
   }, [settings]);
 
   useEffect(() => {
-    if ('serviceWorker' in navigator) {
-      const root = new URL('./', window.location.href);
-      navigator.serviceWorker.register(new URL('service-worker.js', root), { scope: root.pathname }).catch(error => console.warn('Speedometer offline support could not be registered.', error));
-    }
     if (new URLSearchParams(window.location.search).get('demo') === 'true') { setDemo(true); setGpsStatus('Demo Mode'); setGpsPermission('granted'); setMotionPermission('granted'); setScreen('dashboard'); }
     return () => { if (watchId.current !== null) navigator.geolocation?.clearWatch(watchId.current); void wakeLock.current?.release(); };
   }, []);

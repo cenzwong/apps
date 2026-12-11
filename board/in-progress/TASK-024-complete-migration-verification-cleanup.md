@@ -26,6 +26,7 @@ Verify every app and compatibility route, capture screenshots, document limitati
 - `pnpm test:unit`: 57 passed (8 Node checks and 49 Vitest tests).
 - `pnpm build`: passed; 19 static routes generated.
 - `pnpm test:browser --workers=1`: 49 passed. Coverage includes all app workflows, old routes, search/keyboard behavior and responsive checks at 320, 375, 390, 768, 1024, 1440 and 1920 pixels.
+- GitHub Actions now runs browser checks with one worker; the GPS service worker registers from the page shell before React hydration, and browser checks wait for console hydration before interacting with catalogue controls.
 - Screenshots: `docs/screenshots/technical-console/all-apps/` contains 34 app captures (17 desktop and 17 mobile); the containing directory also includes catalogue and Playground captures.
 
 ## Remaining verification boundary

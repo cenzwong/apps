@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url';
 
 const registry = JSON.parse(await readFile(new URL('../../public/registry.json', import.meta.url), 'utf8'));
 
+async function waitForConsoleHydration(page) {
+  await expect(page.locator('.console-chrome')).toHaveAttribute('data-location-version', /^[1-9]\d*$/, { timeout: 10_000 });
+}
+
 test('renders the registry and captures the desktop reference viewport', async ({ page }) => {
   const externalRequests = [];
   page.on('request', request => {
@@ -25,14 +29,10 @@ test('renders the registry and captures the desktop reference viewport', async (
 
 test('searches names, descriptions, categories and tags and clears empty results', async ({ page }) => {
   await page.goto('/apps/');
+  await waitForConsoleHydration(page);
   const search = page.getByRole('searchbox', { name: 'Search applications' });
   await page.getByRole('button', { name: 'Search applications' }).click();
   await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeHidden();
-  await page.keyboard.press('ControlOrMeta+k');
-  await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeVisible();
-  await expect(page.getByRole('dialog', { name: 'Quick launch' }).getByRole('combobox', { name: 'Search applications' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeHidden();
   await search.fill('tax');
@@ -51,6 +51,7 @@ test('searches names, descriptions, categories and tags and clears empty results
 
 test('filters on categories including the multi-category UK tax app', async ({ page }) => {
   await page.goto('/apps/');
+  await waitForConsoleHydration(page);
   const filters = page.getByRole('group', { name: 'Filter applications by category' });
   await filters.getByRole('button', { name: 'Finance' }).click();
   await expect(page.locator('[data-result-count]')).toHaveText('4 applications');
@@ -61,6 +62,7 @@ test('filters on categories including the multi-category UK tax app', async ({ p
 
 test('saves favourites and recent launches locally', async ({ page }) => {
   await page.goto('/apps/');
+  await waitForConsoleHydration(page);
   await page.getByRole('button', { name: 'Add Fuel Economy Converter to favourites' }).click();
   await page.getByRole('link', { name: 'Favourites', exact: true }).click();
   await expect(page.locator('[data-result-count]')).toHaveText('1 application');
@@ -77,6 +79,7 @@ test('saves favourites and recent launches locally', async ({ page }) => {
 
 test('sorts applications by name and persists the selected list view', async ({ page }) => {
   await page.goto('/apps/');
+  await waitForConsoleHydration(page);
   const sort = page.getByLabel('Sort by');
   await expect(sort).toHaveValue('catalogue');
   await sort.selectOption('name');
@@ -101,6 +104,7 @@ test('sorts applications by name and persists the selected list view', async ({ 
 
 test('explains that update-date sorting is unavailable until dates are published', async ({ page }) => {
   await page.goto('/apps/');
+  await waitForConsoleHydration(page);
   const sort = page.getByLabel('Sort by');
   await expect(page.getByRole('option', { name: 'Recently updated (unavailable)' })).toBeDisabled();
   await expect(sort).toHaveAccessibleDescription('Recently updated sorting is unavailable because no application update dates are published yet.');
@@ -113,6 +117,7 @@ test('keeps catalogue controls usable when browser storage is unavailable', asyn
     Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('Storage is unavailable', 'SecurityError'); } });
   });
   await page.goto('/apps/');
+  await waitForConsoleHydration(page);
   await expect(page.getByLabel('Sort by')).toHaveValue('catalogue');
   await page.getByLabel('Sort by').selectOption('name');
   await page.getByRole('button', { name: 'List' }).click();
@@ -123,6 +128,7 @@ test('keeps catalogue controls usable when browser storage is unavailable', asyn
 
 test('cycles and persists light, dark and system themes', async ({ page }) => {
   await page.goto('/apps/');
+  await waitForConsoleHydration(page);
   const theme = page.getByLabel('Theme', { exact: true });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await theme.selectOption('system');
@@ -136,7 +142,8 @@ test('cycles and persists light, dark and system themes', async ({ page }) => {
 
 test('shares theme changes between catalogue and migrated applications', async ({ context }) => {
   const catalogue = await context.newPage(); const app = await context.newPage();
-  await catalogue.goto('/apps/'); await app.goto('/apps/fuel-economy-converter/');
+  await catalogue.goto('/apps/'); await waitForConsoleHydration(catalogue);
+  await app.goto('/apps/fuel-economy-converter/'); await waitForConsoleHydration(app);
   await app.getByLabel('Theme', { exact: true }).selectOption('light');
   await expect(catalogue.locator('html')).toHaveAttribute('data-theme-resolved', 'light');
   await catalogue.getByLabel('Theme', { exact: true }).selectOption('dark');
@@ -146,6 +153,7 @@ test('shares theme changes between catalogue and migrated applications', async (
 test('keeps mobile navigation keyboard-accessible without page overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/apps/');
+  await waitForConsoleHydration(page);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
@@ -179,11 +187,8 @@ test('keeps mobile navigation keyboard-accessible without page overflow', async 
 
 test('opens a keyboard-accessible palette that searches tags and launches apps', async ({ page }) => {
   await page.goto('/apps/');
-  await page.getByRole('button', { name: 'Search applications' }).click();
-  await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeHidden();
-  await page.keyboard.press('ControlOrMeta+k');
+  await waitForConsoleHydration(page);
+  await page.keyboard.press('Control+k');
   const palette = page.getByRole('dialog', { name: 'Quick launch' });
   const paletteSearch = palette.getByRole('combobox', { name: 'Search applications' });
   await expect(palette).toBeVisible();
@@ -203,6 +208,7 @@ test('opens a keyboard-accessible palette that searches tags and launches apps',
 
 test('shares search and category state and restores it with browser back and forward', async ({ page }) => {
   await page.goto('/apps/');
+  await waitForConsoleHydration(page);
   const search = page.getByRole('searchbox', { name: 'Search applications' });
   await search.fill('tax');
   await expect(page.locator('[data-result-count]')).toHaveText('1 application');
