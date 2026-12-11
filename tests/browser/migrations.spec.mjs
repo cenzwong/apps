@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { waitForGpsServiceWorker } from './service-worker-helpers.mjs';
 
 test('preserves salary outputs recorded from the original 2026/27 visualiser', async ({ page }) => {
   await page.goto('/apps/uk-tax-salary-visualiser/');
@@ -26,13 +27,15 @@ test('loads the registry-backed EuroStay guide and filters its migrated brand da
 });
 
 test('GPS Speedometer cache cleanup leaves other apps caches intact', async ({ page }) => {
+  const registrationWarnings = [];
+  page.on('console', message => { if (message.type() === 'warning' && message.text().includes('Offline support')) registrationWarnings.push(message.text()); });
   await page.goto('/apps/');
   await page.evaluate(async () => {
     await caches.open('unrelated-app-test-cache');
     await caches.open('cenz-apps-gps-speedometer-stale-test');
   });
   await page.goto('/apps/gps-speedometer/');
-  await page.evaluate(() => navigator.serviceWorker.ready);
+  await waitForGpsServiceWorker(page, registrationWarnings);
   await expect.poll(() => page.evaluate(() => caches.keys())).toEqual(expect.arrayContaining([
     'unrelated-app-test-cache',
     'cenz-apps-gps-speedometer-v2'

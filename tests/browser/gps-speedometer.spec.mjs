@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { waitForGpsServiceWorker } from './service-worker-helpers.mjs';
 
 test('GPS Speedometer runs simulation, trip controls, persistent settings and narrow layout', async ({ page }) => {
+  const registrationWarnings = [];
+  page.on('console', message => { if (message.type() === 'warning' && message.text().includes('Offline support')) registrationWarnings.push(message.text()); });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/apps/gps-speedometer/?demo=true');
   await expect(page.getByText('GPS · Demo Mode')).toBeVisible();
@@ -24,10 +27,7 @@ test('GPS Speedometer runs simulation, trip controls, persistent settings and na
   await expect(page.locator('body')).toHaveJSProperty('scrollWidth', 390);
   await page.screenshot({ path: 'docs/screenshots/technical-console/gps-speedometer-mobile.png', fullPage: true });
   await page.goto('/apps/gps-speedometer/');
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-    if (!navigator.serviceWorker.controller) await new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
-  });
+  await waitForGpsServiceWorker(page, registrationWarnings);
   await page.context().setOffline(true);
   await page.reload();
   await expect(page.locator('.gps-start')).toBeVisible();
