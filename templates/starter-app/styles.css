@@ -1,0 +1,3 @@
+.starter-app { max-width: 720px; }
+.starter-app h2 { margin: 0; font-size: 20px; }
+.starter-app p { color: var(--muted-foreground); }

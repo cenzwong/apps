@@ -88,7 +88,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const targetPath = path.resolve(repoRoot, route.path);
     if (!targetPath.startsWith(`${repoRoot}${path.sep}`)) throw new Error(`Unsafe legacy route path: ${route.path}`);
     const metadataPath = path.join(repositoryRoot, 'packages', route.appId, 'app.json');
-    const metadata = JSON.parse(await readFile(metadataPath, 'utf8'));
+    const metadataText = await readFile(metadataPath, 'utf8').catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+      return readFile(path.join(repositoryRoot, 'src', 'features', route.appId, 'app.json'), 'utf8');
+    });
+    const metadata = JSON.parse(metadataText);
     const expected = renderLegacyRedirect({ appId: route.appId, name: metadata.name });
 
     if (mode === '--write') {

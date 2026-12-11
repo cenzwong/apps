@@ -1,16 +1,16 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://cenzwong.github.io/apps/schemas/app.schema.json",
-  "title": "Cenz Apps package manifest",
+  "title": "Cenz Apps React application manifest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "id", "name", "description", "entry", "categories"],
+  "required": ["schemaVersion", "id", "name", "description", "entry", "categories", "runtime", "layout", "icon"],
   "properties": {
-    "schemaVersion": { "const": 1 },
+    "schemaVersion": { "const": 2 },
     "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 80 },
     "name": { "type": "string", "minLength": 1, "maxLength": 160 },
     "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
-    "entry": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "entry": { "const": "App.tsx" },
     "categories": {
       "type": "array",
       "minItems": 1,
@@ -29,6 +29,12 @@
     "createdAt": { "type": "string", "minLength": 1, "maxLength": 64 },
     "updatedAt": { "type": "string", "minLength": 1, "maxLength": 64 },
     "legacyPaths": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^/[^\\s]*$", "maxLength": 512 } },
-    "sourceUrl": { "type": "string", "minLength": 1, "maxLength": 2048 }
+    "sourceUrl": { "type": "string", "minLength": 1, "maxLength": 2048 },
+    "runtime": { "enum": ["react"] },
+    "layout": { "enum": ["calculator", "dashboard", "explorer", "workspace", "utility", "content"] },
+    "capabilities": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "requiresNetwork": { "type": "boolean" }, "requiresLocation": { "type": "boolean" } }
+    }
   }
 }

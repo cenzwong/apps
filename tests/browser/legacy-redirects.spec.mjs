@@ -3,7 +3,12 @@ import { readFile } from 'node:fs/promises';
 import { renderLegacyRedirect } from '../../scripts/legacy-redirects.mjs';
 
 const routeConfig = JSON.parse(await readFile(new URL('../../config/legacy-routes.json', import.meta.url), 'utf8'));
-const metadataFor = async id => JSON.parse(await readFile(new URL(`../../packages/${id}/app.json`, import.meta.url), 'utf8'));
+const registry = JSON.parse(await readFile(new URL('../../public/registry.json', import.meta.url), 'utf8'));
+const metadataFor = async id => {
+  const app = registry.apps.find(item => item.id === id);
+  if (!app) throw new Error(`Missing registry entry for ${id}`);
+  return app;
+};
 
 test('all generated legacy routes preserve query strings and fragments', async ({ page }) => {
   let redirectHtml = '';

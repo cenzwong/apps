@@ -1,0 +1,102 @@
+:root,
+[data-theme-resolved='dark'] {
+  color-scheme: dark;
+  --background: #10141b;
+  --foreground: #e8edf5;
+  --card: #191f29;
+  --card-foreground: #e8edf5;
+  --popover: #202936;
+  --popover-foreground: #e8edf5;
+  --border: #333d4b;
+  --input: #697588;
+  --muted: #242d3a;
+  --muted-foreground: #9da9ba;
+  --primary: #62dcc0;
+  --primary-foreground: #10141b;
+  --accent: #233b39;
+  --accent-foreground: #62dcc0;
+  --secondary: #242d3a;
+  --secondary-foreground: #e8edf5;
+  --ring: #62dcc0;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --destructive: #f87171;
+  --information: #60a5fa;
+  --chart-1: #60a5fa;
+  --chart-2: #62dcc0;
+  --chart-3: #fbbf24;
+  --chart-4: #c084fc;
+  --chart-5: #fb7185;
+  --grid-line: #333d4b;
+  --sidebar: #191f29;
+  --code: #0b0f14;
+  --radius: 6px;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --density-control: 36px;
+  --density-panel-padding: 16px;
+  --density-gap: 12px;
+}
+
+[data-theme-resolved='light'] {
+  color-scheme: light;
+  --background: #f4f6f8;
+  --foreground: #17212e;
+  --card: #ffffff;
+  --card-foreground: #17212e;
+  --popover: #ffffff;
+  --popover-foreground: #17212e;
+  --border: #d3dae3;
+  --input: #657487;
+  --muted: #e8edf3;
+  --muted-foreground: #526174;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --accent: #ddf3ec;
+  --accent-foreground: #115e59;
+  --secondary: #e8edf3;
+  --secondary-foreground: #17212e;
+  --ring: #0f766e;
+  --success: #166534;
+  --warning: #92400e;
+  --destructive: #b91c1c;
+  --information: #1d4ed8;
+  --chart-1: #1d4ed8;
+  --chart-2: #0f766e;
+  --chart-3: #a16207;
+  --chart-4: #7e22ce;
+  --chart-5: #be123c;
+  --grid-line: #d3dae3;
+  --sidebar: #ffffff;
+  --code: #e8edf3;
+}
+
+[data-density='compact'] {
+  --density-control: 36px;
+  --density-panel-padding: 16px;
+  --density-gap: 12px;
+}
+
+[data-density='comfortable'] {
+  --density-control: 44px;
+  --density-panel-padding: 20px;
+  --density-gap: 16px;
+}
+
+@media (max-width: 639px) {
+  :root:not([data-density]),
+  [data-density='comfortable'] {
+    --density-control: 44px;
+    --density-panel-padding: 20px;
+    --density-gap: 16px;
+  }
+}

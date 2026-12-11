@@ -1,0 +1,75 @@
+.evergrate-app { width: min(100%, 1160px); display: grid; gap: 26px; line-height: 1.65; }
+.evergrate-section-nav { display: flex; flex-wrap: wrap; gap: 5px; border-bottom: 1px solid var(--border); padding-bottom: 9px; }
+.evergrate-section-nav a { display: inline-flex; min-height: 40px; align-items: center; border-radius: 4px; color: var(--muted-foreground); padding: 6px 12px; font-size: 12px; }
+.evergrate-section-nav a:hover { background: var(--accent); color: var(--accent-foreground); }
+.evergrate-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); align-items: center; gap: 24px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); padding: clamp(18px, 4vw, 34px); }
+.evergrate-hero-copy { min-width: 0; }
+.evergrate-eyebrow, .evergrate-kicker { margin: 0 0 6px; color: var(--primary); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.evergrate-hero h2 { margin: 0; font-size: clamp(32px, 5vw, 52px); line-height: 1.15; letter-spacing: -.04em; }
+.evergrate-lead { color: var(--muted-foreground); font-size: 14px; margin: 10px 0; }
+.evergrate-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.evergrate-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.evergrate-hero-media { min-width: 0; }
+.evergrate-image-frame { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: var(--background); }
+.evergrate-illustration { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+.evergrate-fineprint { margin: 7px 0 0; color: var(--muted-foreground); font-size: 11px; }
+.evergrate-section { display: grid; gap: 14px; scroll-margin-top: 72px; }
+.evergrate-alt-section { border: 1px solid var(--border); border-radius: 6px; background: color-mix(in srgb, var(--secondary) 38%, var(--background)); padding: clamp(16px, 3vw, 26px); }
+.evergrate-section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
+.evergrate-section-head h2, .evergrate-split h2 { margin: 0; font-size: clamp(20px, 3vw, 26px); }
+.evergrate-section-head > p { max-width: 56ch; margin: 0; color: var(--muted-foreground); font-size: 13px; }
+.evergrate-ingredient-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.evergrate-info-card { min-width: 0; padding: 16px; }
+.evergrate-info-card > h3, .evergrate-coupon h3 { margin: 0; font-size: 16px; }
+.evergrate-pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.evergrate-pill-list li { border: 1px solid var(--border); border-radius: 4px; background: var(--secondary); color: var(--muted-foreground); padding: 3px 7px; font-size: 11px; }
+.evergrate-how-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); align-items: center; gap: 18px; }
+.evergrate-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.evergrate-steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 11px; }
+.evergrate-step-number { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--border); border-radius: 4px; background: var(--accent); color: var(--accent-foreground); font-weight: 700; }
+.evergrate-steps h3 { margin: 0; font-size: 15px; }
+.evergrate-steps p { margin: 3px 0 0; color: var(--muted-foreground); font-size: 13px; }
+.evergrate-recipe-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.evergrate-recipe { display: grid; min-width: 0; gap: 12px; padding: 16px; scroll-margin-top: 72px; }
+.evergrate-recipe-head { display: grid; gap: 7px; }
+.evergrate-recipe-head h3 { margin: 0; font-size: 17px; }
+.evergrate-recipe-head .ui-badge { width: fit-content; max-width: 100%; white-space: normal; }
+.evergrate-recipe-body { display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; }
+.evergrate-recipe-body h4 { margin: 0 0 5px; color: var(--primary); font-size: 12px; }
+.evergrate-recipe-body ul, .evergrate-recipe-body ol { display: grid; gap: 4px; margin: 0; padding-left: 18px; color: var(--muted-foreground); font-size: 12px; }
+.evergrate-recipe-note { display: flex; gap: 8px; margin: 0; border-left: 2px solid var(--warning); background: color-mix(in srgb, var(--warning) 10%, var(--card)); padding: 9px; color: var(--muted-foreground); font-size: 12px; }
+.evergrate-recipe-note svg { flex: 0 0 auto; width: 16px; height: 16px; color: var(--warning); }
+.evergrate-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); align-items: center; gap: 22px; }
+.evergrate-checklist { display: grid; gap: 8px; margin: 16px 0; padding: 0; color: var(--muted-foreground); list-style: none; font-size: 13px; }
+.evergrate-checklist li { display: flex; align-items: start; gap: 8px; }
+.evergrate-checklist svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--success); }
+.evergrate-newsletter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.evergrate-newsletter-card, .evergrate-social-card { display: grid; align-content: start; gap: 7px; }
+.evergrate-newsletter-card h2, .evergrate-social-card h2 { margin: 0; font-size: 19px; }
+.evergrate-form { display: grid; gap: 6px; margin-top: 5px; }
+.evergrate-form > label { font-size: 12px; font-weight: 500; }
+.evergrate-form > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+.evergrate-form > div .ui-button { min-height: 44px; }
+.evergrate-form .evergrate-fineprint { margin-top: 2px; }
+.evergrate-status { min-height: 20px; margin: 0; color: var(--primary); font-size: 12px; }
+.evergrate-social-content { display: grid; grid-template-columns: minmax(100px, 150px) minmax(0, 1fr); align-items: center; gap: 12px; }
+.evergrate-social-content p { color: var(--muted-foreground); font-size: 12px; }
+.evergrate-expiry-note { display: flex; align-items: center; gap: 8px; border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--border)); border-radius: 4px; background: color-mix(in srgb, var(--warning) 10%, var(--card)); color: var(--muted-foreground); padding: 10px 12px; font-size: 12px; }
+.evergrate-expiry-note svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--warning); }
+.evergrate-coupon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.evergrate-coupon { display: grid; gap: 10px; padding: 16px; }
+.evergrate-coupon > .evergrate-illustration { border: 1px solid var(--border); border-radius: 4px; }
+.evergrate-price { display: flex; align-items: baseline; gap: 9px; margin: 0; font-variant-numeric: tabular-nums; }
+.evergrate-price strong { font-size: 21px; }.evergrate-price del { color: var(--muted-foreground); font-size: 13px; }
+.evergrate-code-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border: 1px dashed var(--border); border-radius: 4px; padding: 6px 8px; }
+.evergrate-code-row code { color: var(--foreground); font: 600 13px var(--font-mono); }
+.evergrate-code-row .ui-button { min-height: 40px; }
+.evergrate-footer { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 18px; border-top: 1px solid var(--border); padding-top: 15px; color: var(--muted-foreground); font-size: 12px; }
+.evergrate-footer > div { display: flex; align-items: center; gap: 9px; }
+.evergrate-footer > div svg { width: 18px; height: 18px; color: var(--primary); }
+.evergrate-footer strong { color: var(--foreground); }
+.evergrate-footer a { display: flex; align-items: center; gap: 5px; color: var(--primary); }
+.evergrate-footer a svg, .evergrate-footer > p svg { width: 14px; height: 14px; }
+.evergrate-footer > p { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin: 0; font-size: 11px; }
+@media (max-width: 1023px) { .evergrate-ingredient-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .evergrate-app { gap: 20px; }.evergrate-hero, .evergrate-how-grid, .evergrate-split { grid-template-columns: 1fr; }.evergrate-section-head { align-items: start; flex-direction: column; gap: 4px; }.evergrate-ingredient-grid, .evergrate-recipe-grid, .evergrate-newsletter-grid, .evergrate-coupon-grid { grid-template-columns: 1fr; }.evergrate-recipe-body { grid-template-columns: 1fr; }.evergrate-social-content { grid-template-columns: 110px minmax(0, 1fr); }.evergrate-footer { grid-template-columns: 1fr; }.evergrate-footer > p { grid-column: 1; } }

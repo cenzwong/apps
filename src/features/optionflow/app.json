@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "id": "optionflow",
+  "name": "OptionFlow",
+  "description": "Visualise option strategy payoff profiles, breakeven levels and theoretical risk at expiration.",
+  "entry": "App.tsx",
+  "categories": ["finance"],
+  "tags": ["options", "payoff", "trading", "derivatives", "finance", "education"],
+  "type": "dashboard",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/invest-tools/tree/main/app/optionflow",
+  "legacyPaths": ["/invest-tools/app/optionflow/"],
+  "icon": "chart-no-axes-combined",
+  "runtime": "react",
+  "layout": "dashboard"
+}

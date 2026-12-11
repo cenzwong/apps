@@ -1,7 +1,7 @@
-# My New App
+# New Cenz App
 
-Describe the application's purpose, inputs, outputs and any external services.
+Describe the application's purpose, inputs, outputs and browser capabilities.
 
 ## Development
 
-Open `index.html` from the Cenz Apps local preview, or run the repository's dev server from the project root. Keep links and asset URLs relative to this package so the app also works at its published `/apps/my-new-app/` route.
+Copy this starter into `src/features/<app-id>/`, update `app.json`, and implement the interface in `App.tsx`. The build discovers feature manifests from this directory and creates the static `/apps/<app-id>/` route. Use shared controls and semantic tokens from the Cenz Console foundation.

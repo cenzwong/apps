@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "id": "spread-betting-risk-advisor",
+  "name": "Spread Betting Risk Advisor",
+  "description": "Estimate position size and assess payoff scenarios for spread betting trades.",
+  "entry": "App.tsx",
+  "categories": [
+    "finance"
+  ],
+  "tags": [
+    "spread betting",
+    "risk management",
+    "position size",
+    "trading",
+    "finance"
+  ],
+  "type": "calculator",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/invest-tools/tree/main/app/Spread-Better-Risk-Advisor",
+  "legacyPaths": [
+    "/invest-tools/app/Spread-Better-Risk-Advisor/"
+  ],
+  "icon": "calculator",
+  "runtime": "react",
+  "layout": "dashboard"
+}

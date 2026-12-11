@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "id": "fuel-economy-converter",
+  "name": "Fuel Economy Converter",
+  "description": "Convert between litres per 100 kilometres, UK and US miles per gallon, and kilometres per litre.",
+  "entry": "App.tsx",
+  "categories": [
+    "transport"
+  ],
+  "tags": [
+    "MPG",
+    "miles per gallon",
+    "L/100km",
+    "km/L",
+    "fuel efficiency",
+    "unit conversion"
+  ],
+  "type": "converter",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/fuel-economy-converter.html",
+  "legacyPaths": [
+    "/tools/tools/fuel-economy-converter.html"
+  ],
+  "icon": "gauge",
+  "runtime": "react",
+  "layout": "utility"
+}

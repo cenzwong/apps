@@ -1,0 +1,24 @@
+---
+import { readFile } from 'node:fs/promises';
+import ConsoleLayout from '../../layouts/ConsoleLayout.astro';
+
+export async function getStaticPaths() {
+  const registry = JSON.parse(await readFile(`${process.cwd()}/public/registry.json`, 'utf8'));
+  return registry.apps.filter((app) => app.schemaVersion === 2).map((app) => ({ params: { id: app.id }, props: { app } }));
+}
+const { app } = Astro.props;
+---
+<ConsoleLayout title={app.name} description={app.description} appId={app.id}>
+  <div id="feature-root" data-app-id={app.id}><p>Loading application…</p></div>
+  <noscript>This application requires JavaScript.</noscript>
+  <script>
+    import { createElement, type ComponentType } from 'react';
+    import { createRoot } from 'react-dom/client';
+    const modules = import.meta.glob<{ default: ComponentType }>('../../features/*/App.tsx');
+    const root = document.querySelector<HTMLElement>('#feature-root');
+    const load = root && modules[`../../features/${root.dataset.appId}/App.tsx`];
+    if (root && load) {
+      load().then(({ default: Component }) => createRoot(root).render(createElement(Component))).catch(() => { root.textContent = 'Unable to load this application. Please refresh and try again.'; });
+    } else if (root) root.textContent = 'Unable to load this application.';
+  </script>
+</ConsoleLayout>

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "id": "wheel-of-names",
+  "name": "Wheel of Names",
+  "description": "Create a shareable random picker for names and choices.",
+  "entry": "App.tsx",
+  "categories": [
+    "utilities"
+  ],
+  "tags": [
+    "random picker",
+    "wheel",
+    "names",
+    "choices",
+    "classroom",
+    "spinner"
+  ],
+  "type": "utility",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/wheel-of-names.html",
+  "legacyPaths": [
+    "/tools/tools/wheel-of-names.html"
+  ],
+  "icon": "shuffle",
+  "runtime": "react",
+  "layout": "workspace"
+}

@@ -1,0 +1,33 @@
+---
+id: TASK-024
+title: "Complete migration verification and cleanup"
+priority: high
+created: 2026-12-11
+depends_on: [TASK-023]
+labels: [technical-console, migration]
+---
+
+# TASK-024: Complete migration verification and cleanup
+
+Verify every app and compatibility route, capture screenshots, document limitations, retire obsolete infrastructure and verify deployment.
+
+- [x] Validate all 17 React app manifests, routes and legacy redirects.
+- [x] Capture desktop and mobile screenshots for every app, plus catalogue and UI Playground references.
+- [x] Remove the obsolete package staging, theme-sync and package-validation pipeline while retaining legacy HTML under test fixtures.
+- [x] Modernize GitHub Actions runners/actions and add lint to CI and deployment verification.
+- [x] Pass lint, TypeScript, unit, production build and full browser verification on the merge candidate.
+- [ ] Merge to `main`, then verify the Pages deployment and live routes on that revision.
+
+## Verification evidence
+
+- `pnpm validate`: 17 React applications registered.
+- `pnpm lint`: passed; 140 files checked with no diagnostics.
+- `pnpm typecheck`: passed (`tsc --noEmit`).
+- `pnpm test:unit`: 57 passed (8 Node checks and 49 Vitest tests).
+- `pnpm build`: passed; 19 static routes generated.
+- `pnpm test:browser --workers=1`: 49 passed. Coverage includes all app workflows, old routes, search/keyboard behavior and responsive checks at 320, 375, 390, 768, 1024, 1440 and 1920 pixels.
+- Screenshots: `docs/screenshots/technical-console/all-apps/` contains 34 app captures (17 desktop and 17 mobile); the containing directory also includes catalogue and Playground captures.
+
+## Remaining verification boundary
+
+The branch has not yet been merged and GitHub Pages has not yet been checked on the resulting `main` revision. Physical GPS sensor, motion permission, wake lock and offline-start behavior; real QR scanning; assistive-technology use; clipboard permissions; and external service behavior were not established by desktop browser automation. The salary and investment models retain source assumptions and were not independently reviewed as legal or financial advice.

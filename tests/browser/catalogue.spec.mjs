@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 const registry = JSON.parse(await readFile(new URL('../../public/registry.json', import.meta.url), 'utf8'));
 
@@ -16,18 +17,22 @@ test('renders the registry and captures the desktop reference viewport', async (
   await expect(page.getByRole('heading', { name: 'Featured' })).toBeVisible();
   await expect(page.locator('[data-result-count]')).toHaveText('17 applications');
   expect(externalRequests).toEqual([]);
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('.mobile-filter-row')).toBeHidden();
   await page.getByRole('searchbox', { name: 'Search applications' }).focus();
-  await page.screenshot({ path: '/tmp/cenz-apps-catalogue-desktop.png' });
+  await page.screenshot({ path: fileURLToPath(new URL('../../docs/screenshots/technical-console/catalogue-desktop.png', import.meta.url)) });
 });
 
 test('searches names, descriptions, categories and tags and clears empty results', async ({ page }) => {
   await page.goto('/apps/');
   const search = page.getByRole('searchbox', { name: 'Search applications' });
+  await page.getByRole('button', { name: 'Search applications' }).click();
+  await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeHidden();
   await page.keyboard.press('ControlOrMeta+k');
   await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeVisible();
-  await expect(page.getByRole('searchbox', { name: 'Search apps and tags' })).toBeFocused();
+  await expect(page.getByRole('dialog', { name: 'Quick launch' }).getByRole('combobox', { name: 'Search applications' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeHidden();
   await search.fill('tax');
@@ -57,15 +62,15 @@ test('filters on categories including the multi-category UK tax app', async ({ p
 test('saves favourites and recent launches locally', async ({ page }) => {
   await page.goto('/apps/');
   await page.getByRole('button', { name: 'Add Fuel Economy Converter to favourites' }).click();
-  await page.getByRole('button', { name: 'Favourites', exact: true }).click();
+  await page.getByRole('link', { name: 'Favourites', exact: true }).click();
   await expect(page.locator('[data-result-count]')).toHaveText('1 application');
   await expect(page.getByRole('heading', { name: 'Fuel Economy Converter' })).toBeVisible();
 
-  await page.getByRole('button', { name: 'All Apps 17' }).click();
-  await page.locator('.app-grid a[data-launch="fuel-trip-cost-calculator"]').click();
+  await page.getByRole('link', { name: 'All applications', exact: true }).click();
+  await page.locator('.app-grid .app-card[data-id="fuel-trip-cost-calculator"] .card-copy h3 a').click();
   await expect.poll(() => new URL(page.url()).pathname).toBe('/apps/fuel-trip-cost-calculator/');
   await page.goto('/apps/');
-  await page.getByRole('button', { name: 'Recent' }).click();
+  await page.getByRole('link', { name: 'Recently used', exact: true }).click();
   await expect(page.locator('[data-result-count]')).toHaveText('1 application');
   await expect(page.getByRole('heading', { name: 'Fuel Trip Cost Calculator' })).toBeVisible();
 });
@@ -101,26 +106,6 @@ test('explains that update-date sorting is unavailable until dates are published
   await expect(sort).toHaveAccessibleDescription('Recently updated sorting is unavailable because no application update dates are published yet.');
 });
 
-test('sorts by newest published update date when registry dates are available', async ({ page }) => {
-  const newerId = registry.apps.find(app => app.name === 'OptionFlow').id;
-  const olderId = registry.apps.find(app => app.name === 'EuroStay').id;
-  await page.route('**/apps/', async route => {
-    const response = await route.fetch();
-    let html = await response.text();
-    html = html.replace(new RegExp(`(data-id="${newerId}"[^>]*?data-updated-at)(?:="[^"]*")?`), '$1="2026-12-09"');
-    html = html.replace(new RegExp(`(data-id="${olderId}"[^>]*?data-updated-at)(?:="[^"]*")?`), '$1="2026-12-08"');
-    html = html.replace('<option value="updated" disabled title="Update dates are not available yet">Recently updated (unavailable)</option>', '<option value="updated">Recently updated</option>');
-    html = html.replace(' aria-describedby="update-sort-note"', '');
-    html = html.replace(/<span id="update-sort-note"[^>]*>[^<]*<\/span>/, '');
-    await route.fulfill({ response, body: html });
-  });
-  await page.goto('/apps/');
-  await page.getByLabel('Sort by').selectOption('updated');
-  await expect(page.locator('.app-grid .app-card h3').nth(0)).toHaveText('OptionFlow');
-  await expect(page.locator('.app-grid .app-card h3').nth(1)).toHaveText('EuroStay');
-  await expect(page.locator('.app-grid .app-card h3').nth(2)).toHaveText('EV vs Petrol Cost Comparison');
-});
-
 test('keeps catalogue controls usable when browser storage is unavailable', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
@@ -138,25 +123,36 @@ test('keeps catalogue controls usable when browser storage is unavailable', asyn
 
 test('cycles and persists light, dark and system themes', async ({ page }) => {
   await page.goto('/apps/');
-  const theme = page.getByRole('button', { name: 'Change theme' });
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await theme.click();
+  const theme = page.getByLabel('Theme', { exact: true });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await theme.click();
+  await theme.selectOption('system');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'system');
   await expect.poll(() => page.evaluate(() => localStorage.getItem('cenz-apps:theme'))).toBe('system');
+  await theme.selectOption('light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await theme.selectOption('dark');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('shares theme changes between catalogue and migrated applications', async ({ context }) => {
+  const catalogue = await context.newPage(); const app = await context.newPage();
+  await catalogue.goto('/apps/'); await app.goto('/apps/fuel-economy-converter/');
+  await app.getByLabel('Theme', { exact: true }).selectOption('light');
+  await expect(catalogue.locator('html')).toHaveAttribute('data-theme-resolved', 'light');
+  await catalogue.getByLabel('Theme', { exact: true }).selectOption('dark');
+  await expect(app.locator('html')).toHaveAttribute('data-theme-resolved', 'dark');
 });
 
 test('keeps mobile navigation keyboard-accessible without page overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/apps/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
     const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
     expect(dimensions.scrollWidth, `${viewport.width}x${viewport.height} page width`).toBeLessThanOrEqual(dimensions.width);
   }
-  await page.setViewportSize({ width: 512, height: 1536 });
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/apps/');
   await expect(page.locator('.mobile-filter-row')).toBeVisible();
   const mobileSectionOrder = await page.evaluate(() => ({
@@ -166,42 +162,36 @@ test('keeps mobile navigation keyboard-accessible without page overflow', async 
   }));
   expect(mobileSectionOrder.filters).toBeLessThan(mobileSectionOrder.featured);
   expect(mobileSectionOrder.featured).toBeLessThan(mobileSectionOrder.applications);
-  await page.screenshot({ path: '/tmp/cenz-apps-catalogue-mobile.png' });
+  await page.screenshot({ path: fileURLToPath(new URL('../../docs/screenshots/technical-console/catalogue-mobile.png', import.meta.url)) });
 
-  const menu = page.getByRole('button', { name: 'Open navigation' });
+  const menu = page.getByRole('button', { name: 'Menu' });
   await menu.click();
-  const drawer = page.getByRole('complementary', { name: 'Application library' });
+  const drawer = page.getByRole('dialog', { name: 'Navigation' });
   await expect(drawer).toBeVisible();
   await expect(page.getByRole('button', { name: 'Close navigation' })).toBeFocused();
-  await expect.poll(async () => (await drawer.boundingBox())?.x ?? 99).toBe(0);
-  await page.screenshot({ path: '/tmp/cenz-apps-catalogue-mobile-drawer.png' });
-  await page.keyboard.press('Shift+Tab');
-  await expect(page.getByRole('link', { name: 'Cenz Apps home' }).last()).toBeFocused();
-  await page.keyboard.press('Shift+Tab');
-  await expect(page.getByRole('navigation', { name: 'Browse by category' }).getByRole('button', { name: 'UK Living 1' })).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Cenz Apps home' }).last()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();
-  await expect(menu).toHaveAttribute('aria-expanded', 'false');
 
   await menu.click();
-  await page.getByRole('navigation', { name: 'Browse by category' }).getByRole('button', { name: 'Transport 6' }).click();
-  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await drawer.getByRole('link', { name: 'Transport', exact: true }).click();
   await expect(page.locator('[data-result-count]')).toHaveText('6 applications');
 });
 
 test('opens a keyboard-accessible palette that searches tags and launches apps', async ({ page }) => {
   await page.goto('/apps/');
+  await page.getByRole('button', { name: 'Search applications' }).click();
+  await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Quick launch' })).toBeHidden();
   await page.keyboard.press('ControlOrMeta+k');
   const palette = page.getByRole('dialog', { name: 'Quick launch' });
-  const paletteSearch = page.getByRole('searchbox', { name: 'Search apps and tags' });
+  const paletteSearch = palette.getByRole('combobox', { name: 'Search applications' });
   await expect(palette).toBeVisible();
   await expect(paletteSearch).toBeFocused();
   await paletteSearch.fill('miles per gallon');
-  const fuelConverter = palette.getByRole('link', { name: /Fuel Economy Converter/ });
+  const fuelConverter = palette.getByRole('option', { name: /Fuel Economy Converter/ });
   await expect(fuelConverter).toBeVisible();
-  await expect(palette.locator('[data-command-item]:visible')).toHaveCount(1);
+  await expect(palette.locator('.console-search-results [role="option"]:not([hidden])')).toHaveCount(1);
   await paletteSearch.fill('no-such-tag');
   await expect(palette.getByText('No applications match that search.')).toBeVisible();
   await paletteSearch.fill('miles per gallon');

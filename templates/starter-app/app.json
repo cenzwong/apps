@@ -1,13 +1,15 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "my-new-app",
   "name": "My New App",
   "description": "A short, useful description of what this application does.",
-  "entry": "index.html",
+  "entry": "App.tsx",
   "categories": ["utilities"],
   "tags": ["example"],
   "type": "utility",
   "language": "en",
   "status": "experimental",
-  "icon": "sparkles"
+  "icon": "wrench",
+  "runtime": "react",
+  "layout": "utility"
 }

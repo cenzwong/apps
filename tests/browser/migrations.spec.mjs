@@ -14,14 +14,13 @@ test('preserves salary outputs recorded from the original 2026/27 visualiser', a
   await expect(takeHome).toHaveText('£3,166');
 });
 
-test('loads EuroStay data at its package-relative route and filters its brands', async ({ page }) => {
-  await page.route(/^https:\/\/(cdn\.tailwindcss\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)/, route => route.abort());
-  await page.goto('/apps/eurostay/', { waitUntil: 'domcontentloaded' });
-  const cards = page.locator('#brandGrid .hotel-card');
-  await expect(cards).toHaveCount(12, { timeout: 15_000 });
+test('loads the registry-backed EuroStay guide and filters its migrated brand data', async ({ page }) => {
+  await page.goto('/apps/eurostay/');
+  const cards = page.locator('.eurostay-brand');
+  await expect(cards).toHaveCount(12);
   await page.getByRole('button', { name: 'High-Tech' }).click();
-  await expect(cards).not.toHaveCount(12);
-  await expect(cards).not.toHaveCount(0);
+  await expect(cards).toHaveCount(3);
+  await expect(page.getByRole('heading', { name: 'Yotel' })).toBeVisible();
   await page.getByRole('button', { name: 'All', exact: true }).click();
   await expect(cards).toHaveCount(12);
 });
@@ -36,7 +35,7 @@ test('GPS Speedometer cache cleanup leaves other apps caches intact', async ({ p
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect.poll(() => page.evaluate(() => caches.keys())).toEqual(expect.arrayContaining([
     'unrelated-app-test-cache',
-    'cenz-apps-gps-speedometer-v1'
+    'cenz-apps-gps-speedometer-v2'
   ]));
   expect(await page.evaluate(() => caches.keys())).not.toContain('cenz-apps-gps-speedometer-stale-test');
 });
