@@ -1,6 +1,6 @@
 # Legacy URL compatibility
 
-`config/legacy-routes.json` is the canonical old-path to application mapping. Run `pnpm legacy:redirects:write` from the apps checkout to generate the static pages in the sibling `tools`, `invest-tools` and `web` clones. The command checks each clone's GitHub origin before writing. Run `pnpm legacy:redirects:check` to confirm the generated pages match the mapping and template and that the retained GPS entry still matches its source `HEAD`.
+`config/legacy-routes.json` is the canonical old-path to application mapping. The redirect pages were merged into the original repositories in tools PR [#8](https://github.com/cenzwong/tools/pull/8), web PR [#3](https://github.com/cenzwong/web/pull/3), and invest-tools PR [#3](https://github.com/cenzwong/invest-tools/pull/3). Use `pnpm legacy:redirects:write` only when the mapping needs a change and the sibling source clones are available; the generator checks each clone's GitHub origin before writing. `pnpm legacy:redirects:check` checks the generated entries and retained GPS source.
 
 The pages use `location.replace()` to send visitors to the new `/apps/<id>/` URL and copy the old query string and fragment. Each page also has a direct destination link for browsers with JavaScript disabled; that fallback preserves basic access but cannot forward query or fragment state. The redirect pages replace only the old application entry files. Repository hubs, package assets, and all other source files remain in place. Git history retains the prior entry contents for recovery.
 
@@ -24,6 +24,6 @@ The pages use `location.replace()` to send visitors to the new `/apps/<id>/` URL
 | `web` | `/web/laksa-universe/` | `/apps/laksa-universe/` | `laksa-universe/index.html` |
 | `web` | `/web/evergrate/` | `/apps/evergrate/` | `evergrate/index.html` |
 
-The GPS Speedometer path is retained because its cache-first service worker can keep serving an installed app's cached entry offline. Replacing the entry with a redirect would not be reliable for existing installs; the original app remains available at that path.
+The GPS Speedometer path is retained because its cache-first service worker can keep serving an installed app's cached entry offline. Replacing the entry with a redirect would not be reliable for existing installs; the original app remains available at that path. Its new React route has its own app-scoped PWA assets.
 
-The other 16 redirects assume GitHub Pages continues publishing the three source repositories at their current project paths. Deploying these redirects before the apps site is live would temporarily break app access. Do not push these source changes until the new site is deployed and the live destination routes have been checked. No source repository has been deleted, archived or pushed as part of this work.
+The other 16 redirects assume GitHub Pages continues publishing the three source repositories at their current project paths. That release dependency was met before the redirects were merged. On 2026-12-11, live browser checks confirmed all 16 old URLs reached their mapped `/apps/<id>/` destinations, and all 17 new routes rendered their expected content. The GPS legacy route also remained available. No source repository was deleted or archived.
