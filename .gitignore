@@ -5,5 +5,9 @@ public/*
 !public/styles/
 public/styles/*
 !public/styles/catalogue.css
+!public/gps-speedometer/
+public/gps-speedometer/*
+!public/gps-speedometer/manifest.json
+!public/gps-speedometer/service-worker.js
 test-results/
 playwright-report/
