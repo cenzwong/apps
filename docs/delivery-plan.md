@@ -1,9 +1,9 @@
 # Cenz Apps delivery plan
 
-The [handoff](../handoff.md) is the proposed product contract. The [board](../board/README.md) tracks work and evidence; a ticket does not establish that its subject has been implemented.
+The [Technical Console handoff](technical-console-handoff.md) is the product and architecture contract. The [work board](../board/README.md) records current ticket state and verification evidence.
 
-Begin with TASK-001, a source repository inventory and migration assessment. TASK-002 and TASK-003 then establish the contract and platform foundation; TASK-004 and TASK-005 make packages discoverable and deployable. Migrate the three source repositories in TASK-006 through TASK-008 while building catalogue discovery and design in TASK-009 and TASK-010. Authoring and deployment automation follow in TASK-011 and TASK-012. TASK-013 verifies migrated behaviour, TASK-014 implements practical compatibility, and TASK-015 verifies the live release and legacy URLs. TASK-016 and TASK-017 are post-release enhancements.
+The implementation phases are complete: TASK-019 captured the baseline, TASK-020 established the React/TypeScript and design-system foundation, TASK-021 completed the shared shell and registry, TASK-022 migrated the representative applications, and TASK-023 migrated the remaining applications. TASK-024 tracks final whole-site verification, cleanup and release evidence.
 
-The inventory must capture source commit identities and may identify extra packages or risks. Split or add tickets if needed, keeping dependencies and acceptance criteria explicit. Do not equate the handoff's initial inventory with a current inventory.
+All 17 registered apps now live in `src/features/` with version 2 manifests and static routes. The previous HTML sources are retained as test fixtures. Package staging, package-local theme copies and theme synchronization have been retired. The original source repositories, their deployment settings, the blog and the personal homepage remain outside this refactor.
 
-The source repositories and their published sites remain available during migration. Do not delete, archive or destructively modify them without explicit approval. Retiring a repository is not authorised by completion of these tickets. The blog and personal homepage remain separate. Application Graph execution is outside this delivery plan.
+The remaining acceptance checks are documented in TASK-024: full browser coverage at the handoff viewport widths, review of generated desktop/mobile captures, legacy-route and GPS offline verification, final CI and Pages status, and any device-only limitations. A successful local build is not live deployment evidence.

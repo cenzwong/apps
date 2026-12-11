@@ -6,4 +6,4 @@ Pick the highest-priority ready task whose dependencies are all in `done`, break
 
 Each task has a unique ID, title, priority, creation date, dependency IDs and labels. Preserve completed tickets so dependency history remains inspectable. Never treat a build or automated test as proof of live deployment or application behaviour it did not exercise.
 
-See [the delivery plan](../docs/delivery-plan.md) and [the original handoff](../handoff.md).
+See [the delivery plan](../docs/delivery-plan.md), the current [Technical Console handoff](../docs/technical-console-handoff.md), and the [original handoff](../handoff.md).

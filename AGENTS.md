@@ -1,29 +1,44 @@
-# Application package guidance
+# Cenz Apps engineering guidance
 
-This repository publishes independent static web applications under `/apps/<id>/`. Before editing a package, read its README and manifest and preserve its existing behavior unless the task explicitly changes it.
+Cenz Apps is a shared static platform built with Astro, React and TypeScript. All 17 deployed applications use version 2 manifests under `src/features/`; the validated registry powers the catalogue and static routes. Historical HTML sources live under `tests/fixtures/` and must not be used for deployed route generation.
 
-## Naming and metadata
+## Application architecture
 
-- Put each application in `packages/<id>/`; use a stable lowercase kebab-case ID that matches `app.json`.
-- Include `app.json` and the manifest's `entry` file. Keep package assets inside that directory and use relative URLs.
-- Choose one or more existing category IDs from `config/categories.json`. Categories describe the app; they do not determine its path.
-- Write an accurate name, concise description and useful search tags. Include optional metadata only when it is correct. Set `offline: true` only after confirming all required functionality works without a network connection.
-- Use `templates/starter-app/` as a starting point. Do not edit catalogue code merely to register a package.
+- New application UI and business logic use strict TypeScript and React in `src/features/<id>/`.
+- Astro owns static document structure, metadata, route generation and GitHub Pages integration. Do not add another router or backend.
+- Register features through one version 2 `app.json` manifest. The manifest and generated registry are the source of truth for routes and catalogue data.
+- Keep business logic independent of React where practical. Keep features isolated from other features and compose shared platform code downward through `src/components/application/`, `src/components/ui/`, `src/layouts/` and `src/platform/`.
+- Use shared components and Cenz Technical Console tokens. Do not duplicate shared controls or hardcode feature theme colours.
+- Use Lucide icons and the shared theme and density preferences. Support dark, light and system themes and narrow layouts.
+- Do not add an application backend, credentials, another frontend framework or a dependency without a concrete need.
 
-## Technology and dependencies
+## Migration and compatibility
 
-- Any browser-compatible technology is welcome if the package builds to static files. Vanilla HTML/CSS/JavaScript is the simplest default; framework source must include its reproducible build output or a documented build step that emits static files into the package.
-- There is no application server or shared runtime. Do not require server routes, private credentials, a database or a backend service.
-- Prefer local, versioned dependencies. If a remote CDN, API or font is required, document the host, what fails offline and any privacy or availability consequences in the package README.
-- Keep package storage, cookies, caches and service-worker cleanup scoped to the application's namespace. Applications share the `cenzwong.github.io` origin.
+- Before changing an application, inspect its manifest, README, source and tests. Preserve formulas, content, query parameters, URL fragments, storage formats and browser capabilities unless the migration record documents an intentional change.
+- Preserve stable application IDs, `config/legacy-routes.json` compatibility and GPS Speedometer’s service-worker route.
+- Do not create independent HTML packages or restore the retired package-staging and package-theme pipelines.
+- Keep storage, caches and service workers scoped to the owning application. Treat URLs and imported data as untrusted; do not use `eval` or unsafe HTML injection.
+- Document external requests, fonts, permissions, offline limits and storage compatibility accurately. Never commit secrets or private data.
 
-## Accessibility and security
+## Design and accessibility
 
-- Use semantic landmarks, headings, labels and buttons. Make all actions keyboard usable, retain a visible focus indicator, provide text alternatives and verify readable contrast and narrow layouts.
-- Validate and bound user input. Render user content as text unless it is safely sanitized. Avoid `eval`, inline event handlers and untrusted HTML injection.
-- Never commit API keys, tokens, personal data or production credentials. Treat query parameters and imported files as untrusted input.
-- Ask before changing an application's external network behavior, persisted data format, permissions or published route.
+- Follow `docs/design-system.md`, `docs/component-guidelines.md` and `docs/application-layouts.md`.
+- Use semantic tokens for colours, type, spacing and density. Use standard layouts where they fit; do not force editors or content tools into generic cards.
+- Use semantic HTML, associated labels, visible keyboard focus, keyboard-accessible dialogs and menus, readable contrast, reduced-motion support and text alternatives for charts.
+- Keep touch controls usable at mobile sizes and prevent page-level horizontal overflow.
 
 ## Verification
 
-From the repository root, run `pnpm validate`, `pnpm test:unit` and `pnpm build`. Use `pnpm dev` to inspect the catalogue and `pnpm preview` to inspect the static build. Open the app's direct `/apps/<id>/` route, exercise its main workflow, check keyboard use and review a narrow mobile viewport. Record exactly what was checked; a successful build alone does not prove application behavior, accessibility, offline support or device permissions.
+Run the relevant checks before claiming completion:
+
+```sh
+pnpm validate
+pnpm typecheck
+pnpm test:unit
+pnpm build
+pnpm test:browser
+```
+
+Open the direct `/apps/<id>/` route and exercise its main workflow. Check desktop and narrow mobile layouts, keyboard interactions and browser errors. Record what was checked and what remains unverified. Builds and automated tests do not prove live deployment, assistive-technology acceptance, physical-device sensor behavior, offline behavior or external-service correctness.
+
+Keep tickets and migration evidence current. Do not edit generated deployment output under `dist/` by hand.

@@ -1,11 +1,31 @@
 # Architecture
 
-Cenz Apps is a static catalogue and distribution site for independent browser applications. Each `packages/<id>/` directory owns its application; the platform owns discovery, validation, staging, navigation and publishing. Apps do not require the catalogue runtime and may use any browser-compatible technology.
+Cenz Apps is a static Astro site. Astro generates the GitHub Pages documents and direct `/apps/<id>/` routes; React and strict TypeScript power each application and the shared interactive shell. The published site contains static HTML, CSS, JavaScript and local assets. It has no application server, database or private credentials.
 
-At build time the platform scans package manifests, validates them and their files, creates deterministic registry data, renders the catalogue and stages each package at `/apps/<id>/`. `packages/` is not part of the public URL. Registry JSON is derived, never a manually maintained list. Category configuration is central and categories are independent of application types. The platform uses static client-side search; no backend, database or GitHub API is needed for catalogue discovery.
+## Registry and routing
 
-Astro generates the shell under the GitHub Pages `/apps/` base. Package-relative assets and multipage links must remain intact. Paths such as `assets`, `search` and `registry.json` are reserved against package collisions. The platform supplies a design system without injecting code or CSS into packages.
+Each application has one authoritative version 2 `app.json` beside its implementation in `src/features/<id>/`. `pnpm validate` checks that registry, and Astro builds each manifest into the catalogue metadata and a real static route. Category navigation, search, app details and route generation all consume the generated registry.
 
-All applications share the `cenzwong.github.io` origin. Published code is trusted and must be reviewed; directory paths do not isolate local storage, IndexedDB, caches or service workers. Namespace new storage and caches, constrain worker scope and deletion, validate paths, render metadata as text, document network dependencies, and never publish credentials. TASK-001 identified an existing worker that deletes unrelated caches; fix that narrowly before deployment.
+Astro mounts the registered feature at its stable `/apps/<id>/` route. Keep assets relative to the application or use `import.meta.env.BASE_URL` so GitHub Pages’ `/apps/` project base continues to work. Native links and static routes are the routing baseline; no client-side router or Pages SPA fallback is required.
 
-See [package specification](package-specification.md), [migration assessment](migration-assessment.md), [delivery plan](delivery-plan.md), and the [original handoff](../handoff.md).
+Original application sources are preserved under `tests/fixtures/` for regression comparison. They are not read by route generation or deployment. Legacy redirects remain configured in `config/legacy-routes.json`. GPS Speedometer’s service worker and web app manifest are kept under its route in `public/apps/gps-speedometer/`.
+
+## Dependency direction
+
+```text
+Astro routes and platform services
+              ↓
+React application features
+              ↓
+Application patterns and standard layouts
+              ↓
+Shared UI primitives and semantic tokens
+```
+
+Business logic belongs in feature domain modules and should remain independent of React where practical. A feature must not import another feature. Shared platform code must not import application implementations except through validated registry metadata and route registration.
+
+## Build and safety
+
+`pnpm build` validates application manifests and writes the static site to `dist/`. Every app must have a real route that supports direct visits, refresh, bookmarks and browser history. Do not edit generated output by hand.
+
+All apps share the `cenzwong.github.io` origin. Namespace local storage and caches, restrict service-worker scope and cleanup, validate paths and imported values, render user content as text, and document network and permission requirements. See the [Technical Console handoff](technical-console-handoff.md), [migration record](migration.md), [legacy URL map](legacy-url-mapping.md) and [deployment guide](deployment.md).

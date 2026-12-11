@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "id": "ev-petrol-price-converter",
+  "name": "EV vs Petrol Cost Comparison",
+  "description": "Compare petrol and electric vehicle running costs and find when charging becomes cheaper.",
+  "entry": "App.tsx",
+  "categories": [
+    "transport"
+  ],
+  "tags": [
+    "EV",
+    "electric cars",
+    "petrol",
+    "fuel costs",
+    "charging",
+    "running costs"
+  ],
+  "type": "calculator",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/ev-petrol-price-converter.html",
+  "legacyPaths": [
+    "/tools/tools/ev-petrol-price-converter.html"
+  ],
+  "icon": "battery-charging",
+  "runtime": "react",
+  "layout": "calculator"
+}

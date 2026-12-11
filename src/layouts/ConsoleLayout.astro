@@ -1,0 +1,45 @@
+---
+import '../styles/globals.css';
+import '../styles/console.css';
+import categories from '../../config/categories.json';
+import registry from '../../public/registry.json';
+import ConsoleChrome from '../platform/shell/ConsoleChrome';
+const { title, description, appId } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const manifestHref = appId === 'gps-speedometer' ? `${base}gps-speedometer/manifest.json` : undefined;
+const populatedCategories = categories.filter(category => registry.apps.some(app => app.categories.includes(category.id)));
+---
+<!doctype html>
+<html lang="en-GB" data-cenz-app={appId} data-theme-resolved="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Cenz Apps</title>
+    <meta name="description" content={description} />
+    {manifestHref && <link rel="manifest" href={manifestHref} />}
+    <script is:inline>
+      (() => {
+        let theme = 'dark';
+        try { const stored = localStorage.getItem('cenz-apps:theme'); if (['dark', 'light', 'system'].includes(stored)) theme = stored; } catch {}
+        const root = document.documentElement;
+        root.dataset.theme = theme;
+        root.dataset.themeResolved = theme === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme;
+        root.style.colorScheme = root.dataset.themeResolved;
+        let density = matchMedia('(max-width: 639px)').matches ? 'comfortable' : 'compact';
+        try { const stored = localStorage.getItem('cenz-apps:density'); if (stored === 'compact' || stored === 'comfortable') density = stored; } catch {}
+        root.dataset.density = density;
+        let sidebar = 'expanded';
+        try { const stored = localStorage.getItem('cenz-apps:sidebar'); if (stored === 'collapsed' || stored === 'expanded') sidebar = stored; } catch {}
+        root.dataset.sidebar = sidebar;
+      })();
+    </script>
+  </head>
+  <body>
+    <ConsoleChrome client:load apps={registry.apps} categories={populatedCategories} currentAppId={appId} base={base} />
+    <main class="console-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={base}>Apps</a><span aria-hidden="true"> / </span><span aria-current="page">{title}</span></nav>
+      <div class="page-heading"><h1>{title}</h1><p>{description}</p></div>
+      <slot />
+    </main>
+  </body>
+</html>

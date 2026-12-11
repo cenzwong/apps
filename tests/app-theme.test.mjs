@@ -4,25 +4,23 @@ import path from 'node:path';
 import test from 'node:test';
 
 const projectRoot = path.resolve(import.meta.dirname, '..');
-const packagesDir = path.join(projectRoot, 'packages');
-const canonicalTheme = await readFile(path.join(projectRoot, 'templates/cenz-apps-theme.css'), 'utf8');
-const packageIds = (await readdir(packagesDir, { withFileTypes: true }))
-  .filter(entry => entry.isDirectory())
-  .map(entry => entry.name)
-  .sort();
+const featuresDir = path.join(projectRoot, 'src/features');
+const featureIds = (await readdir(featuresDir, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
 
-test('every application package carries the local catalogue theme', async () => {
-  assert.ok(packageIds.length > 0);
-  for (const id of packageIds) {
-    const packageDir = path.join(packagesDir, id);
-    const html = await readFile(path.join(packageDir, 'index.html'), 'utf8');
-    const manifest = JSON.parse(await readFile(path.join(packageDir, 'app.json'), 'utf8'));
-    const localTheme = await readFile(path.join(packageDir, 'cenz-apps-theme.css'), 'utf8');
-
+test('every registered app uses the shared Cenz Console component and token foundation', async () => {
+  assert.equal(featureIds.length, 17);
+  for (const id of featureIds) {
+    const appDir = path.join(featuresDir, id);
+    const manifest = JSON.parse(await readFile(path.join(appDir, 'app.json'), 'utf8'));
+    const component = await readFile(path.join(appDir, 'App.tsx'), 'utf8');
     assert.equal(manifest.id, id);
-    assert.match(html, new RegExp(`<html\\b[^>]*data-cenz-theme="catalogue"[^>]*data-cenz-app="${id}"`, 'i'));
-    assert.equal((html.match(/data-cenz-theme-stylesheet/g) ?? []).length, 1, `${id} should link the theme once`);
-    assert.match(html, /href="\.\/cenz-apps-theme\.css"/);
-    assert.equal(localTheme, canonicalTheme, `${id} should carry the canonical theme copy`);
+    assert.equal(manifest.schemaVersion, 2);
+    assert.equal(manifest.runtime, 'react');
+    assert.match(component, /components\/ui/u, 'Apps should use shared controls');
   }
+  const layout = await readFile(path.join(projectRoot, 'src/layouts/ConsoleLayout.astro'), 'utf8');
+  const globals = await readFile(path.join(projectRoot, 'src/styles/globals.css'), 'utf8');
+  assert.match(layout, /styles\/globals\.css/u);
+  assert.match(layout, /styles\/console\.css/u);
+  assert.match(globals, /tokens\.css/u);
 });

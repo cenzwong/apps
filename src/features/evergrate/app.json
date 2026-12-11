@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "id": "evergrate",
+  "name": "evergrate",
+  "description": "Explore recipes and techniques for using a ceramic plate grater.",
+  "entry": "App.tsx",
+  "categories": ["food-lifestyle"],
+  "tags": ["recipes", "cooking", "ceramic grater", "Cantonese", "Southeast Asian food"],
+  "type": "guide",
+  "language": "zh-Hant",
+  "sourceUrl": "https://github.com/cenzwong/web/tree/main/evergrate",
+  "legacyPaths": ["/web/evergrate/"],
+  "icon": "chef-hat",
+  "runtime": "react",
+  "layout": "content"
+}

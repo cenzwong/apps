@@ -1,21 +1,37 @@
 # Authoring an application
 
-Each application is a static package in `packages/<id>/`. The ID is stable and URL-safe; changing it changes the published URL. Start by copying `templates/starter-app/` to a new package directory, then edit `app.json`, the entry file and its README.
+Applications use strict TypeScript and React. Put a feature in `src/features/<id>/` with a version 2 manifest, `App.tsx`, domain logic, focused tests and documentation where the feature needs it. Compose the interface from shared components and semantic tokens.
 
-## Manifest
+## Create a feature
 
-`app.json` is the catalogue source of truth. Its required fields are `schemaVersion`, `id`, `name`, `description`, `entry` and `categories`. The ID must match the package directory. Choose category IDs from `config/categories.json`; an app can have several categories. Add tags that a user is likely to search for. Optional metadata is described by `schemas/app.schema.json`.
+1. Copy `templates/starter-app/` into `src/features/<id>/` and use the matching kebab-case ID.
+2. Update `app.json` with a unique ID, an existing category, a registered Lucide icon, accurate tags, `runtime: "react"` and a standard `layout`.
+3. Export the application from `App.tsx`; keep calculations and business rules in a domain module.
+4. Add unit coverage for formulas, bounds, invalid inputs and precision. Add browser coverage for the main workflow, URL state and any storage or browser API behavior.
+5. Document external requests, fonts, permissions, storage and offline behavior accurately.
+6. Verify the direct route on desktop and mobile and record anything that still needs a real device or assistive technology.
 
-Keep the entry and all assets in the package. Use relative asset URLs so they resolve at `/apps/<id>/`. Single-file HTML, multi-page HTML, and applications compiled from browser-compatible frameworks are supported when the published package is static. Applications do not share a backend or runtime.
+```text
+src/features/example-tool/
+├── app.json
+├── App.tsx
+├── styles.css
+├── domain/
+│   ├── calculate.ts
+│   └── calculate.test.ts
+└── components/   # Add only when focused UI modules improve the feature
+```
 
-Document external APIs, CDNs, fonts, browser permissions, storage and any offline limitations in the package README. Do not claim offline support unless you have verified it. Shared-origin service workers and browser storage must use app-specific names and must not clear or overwrite another package's state.
+The registry discovers manifests automatically and Astro emits `/apps/<id>/` as a static route. Do not add entries to a second manually maintained application list or use root-relative asset paths that fail under the `/apps/` base. The original hand-written implementations under `tests/fixtures/` are test inputs, not places to author deployed applications.
 
-## Local setup and commands
+## Local setup and checks
 
-Install the Node and pnpm versions pinned in `mise.toml`, then run:
+Use the Node and pnpm versions pinned in `mise.toml`, then run:
 
 ```sh
 mise run setup
+pnpm validate
+pnpm typecheck
 pnpm test:unit
 pnpm build
 pnpm test:browser
@@ -23,8 +39,6 @@ pnpm dev
 pnpm preview
 ```
 
-`pnpm dev` validates and stages packages before starting Astro. `pnpm build` validates, stages, and writes the static site to `dist/`. `pnpm preview` serves the generated output locally. New valid package manifests are discovered by the registry generator; no catalogue source edit is needed.
+`pnpm dev` validates the application registry before starting Astro. `pnpm build` creates the static site in `dist/`; `pnpm preview` serves that build. Browser checks use a local preview and Chromium. Automated checks do not establish physical-device sensor behavior, assistive-technology acceptance, legislation accuracy or a live deployment.
 
-`pnpm test` runs unit checks, a fresh static build and Chromium checks for catalogue discovery, preferences, responsive navigation and all direct app routes. The separate commands above are available for focused work. On a new machine, install the Playwright Chromium browser with `pnpm exec playwright install chromium`.
-
-Before proposing a package, open its direct route from the local server, exercise its principal workflow, check keyboard and mobile use, and review browser console/network errors. State which of these checks you actually performed. A passing schema check or build does not establish formula accuracy, accessibility, offline capability, device permission behavior or production deployment.
+For shared controls, layouts, tokens and responsive conventions, see the [design system](design-system.md), [component guidelines](component-guidelines.md) and [application layouts](application-layouts.md). The integrated `/apps/ui-playground/` demonstrates production components and copyable examples.

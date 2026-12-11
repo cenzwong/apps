@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "uk-tax-salary-visualiser",
+  "name": "UK Tax Salary Visualiser",
+  "description": "Explore estimated UK income tax, National Insurance and take-home pay across salary levels.",
+  "entry": "App.tsx",
+  "categories": [
+    "finance",
+    "uk-living"
+  ],
+  "tags": [
+    "UK tax",
+    "salary",
+    "take-home pay",
+    "income tax",
+    "National Insurance",
+    "payroll"
+  ],
+  "type": "calculator",
+  "language": "en",
+  "sourceUrl": "https://github.com/cenzwong/tools/blob/main/tools/uk-tax-salary-visualiser.html",
+  "legacyPaths": [
+    "/tools/tools/uk-tax-salary-visualiser.html"
+  ],
+  "icon": "chart-no-axes-column",
+  "featured": true,
+  "runtime": "react",
+  "layout": "dashboard"
+}

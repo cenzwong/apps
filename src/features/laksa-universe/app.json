@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "id": "laksa-universe",
+  "name": "Laksa Universe",
+  "description": "Explore Southeast Asian laksa varieties through an interactive flavour atlas and comparison lab.",
+  "entry": "App.tsx",
+  "categories": ["food-lifestyle"],
+  "tags": ["laksa", "recipes", "Southeast Asia", "Malaysian food", "Singaporean food", "cuisine"],
+  "type": "visualization",
+  "language": "zh-Hant",
+  "sourceUrl": "https://github.com/cenzwong/web/tree/main/laksa-universe",
+  "legacyPaths": ["/web/laksa-universe/"],
+  "icon": "bowl-food",
+  "runtime": "react",
+  "layout": "explorer"
+}

@@ -1,0 +1,5 @@
+# UK Tax Salary Visualiser
+
+This React feature retains the source application's 2026/27 calculation assumptions, UK and Scotland regions, annual and monthly values, tax and National Insurance breakdown, marginal-rate estimate and two salary charts. Chart points remain selectable; keyboard arrow-key selection is also available. Calculation logic is separated in `domain/calculator.ts`. The original HTML is retained as a browser-test fixture, and the former theme stylesheet URL remains available.
+
+The original thresholds and rates are preserved as historical app behaviour; they have not been independently verified against current legislation. Browser tests compare take-home figures at six salary points for each region and both periods. They do not establish every tax scenario, assistive-technology behaviour or physical-device use. The previous embedded React runtime is replaced by the shared application runtime. The application has no application storage or external runtime network dependency.
