@@ -9,5 +9,8 @@ public/styles/*
 public/gps-speedometer/*
 !public/gps-speedometer/manifest.json
 !public/gps-speedometer/service-worker.js
+!public/house-buying/
+public/house-buying/*
+!public/house-buying/service-worker.js
 test-results/
 playwright-report/

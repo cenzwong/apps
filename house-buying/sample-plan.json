@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "active": "fictional-demo",
+  "scenarios": [{
+    "id": "fictional-demo", "name": "Fictional example", "type": "ready", "mode": "research",
+    "price": 44999500, "deposit": 5000000, "valuation": 44999500, "rate": 4, "term": 360,
+    "interestOnly": false, "ftb": "unknown", "anchor": "", "exchangeDeadline": "",
+    "actualExchange": "", "actualCompletion": "", "fee": 0, "credit": "unknown", "exchangePct": 10,
+    "income": 0, "expenses": 0, "housing": 0, "lisaFirst": "", "lisaWithdrawal": "", "lisaBalance": 0,
+    "lisaEligible": "unknown", "status": {}, "notes": {},
+    "ruleVersion": "england-residential-2025-04", "lisaRuleVersion": "lisa-2026-10-29"
+  }],
+  "homes": [], "documents": {}, "contacts": "", "snags": ""
+}

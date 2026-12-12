@@ -7,6 +7,10 @@
       "src/**/*.js",
       "src/**/*.jsx",
       "src/**/*.css",
+      "house-buying/**/*.ts",
+      "house-buying/**/*.tsx",
+      "house-buying/**/*.css",
+      "public/house-buying/**/*.js",
       "scripts/**/*.js",
       "scripts/**/*.mjs",
       "tests/**/*.ts",
@@ -33,6 +37,10 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["house-buying/Timeline.tsx"],
+      "linter": { "rules": { "a11y": { "noNoninteractiveTabindex": "off" } } }
+    },
     {
       "includes": ["src/components/ui/tabs.tsx"],
       "linter": {
