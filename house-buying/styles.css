@@ -474,3 +474,68 @@
 #journey-detail {
 	scroll-margin-top: 80px;
 }
+
+/* Integrated shared-equity break-even chart and transparent calculations. */
+.hbp-equity-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 20px;
+	margin: 8px 0 16px;
+	font-size: 0.86rem;
+	color: var(--muted-foreground);
+}
+.hbp-equity-legend-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 100%;
+}
+.hbp-equity-formulas {
+	border-top: 1px solid var(--border);
+	margin-top: 16px;
+	padding-top: 14px;
+}
+.hbp-equity-formulas summary {
+	cursor: pointer;
+	font-weight: 700;
+	min-height: 36px;
+}
+.hbp-equity-formulas dl {
+	display: grid;
+	gap: 12px;
+}
+.hbp-equity-formulas dt {
+	font-weight: 700;
+}
+.hbp-equity-formulas dd {
+	margin: 3px 0 0;
+	overflow-wrap: anywhere;
+}
+.hbp-equity-formulas code {
+	display: inline-block;
+	white-space: normal;
+	color: var(--foreground);
+	background: var(--muted);
+	border-radius: 4px;
+	padding: 4px 6px;
+	font-size: 0.9em;
+}
+.hbp-equity-formulas dd > div {
+	margin-top: 5px;
+	color: var(--muted-foreground);
+}
+.hbp .chart-panel {
+	min-width: 0;
+}
+.hbp .chart-panel .hbp-chart {
+	min-width: 0;
+}
+@media (max-width: 640px) {
+	.hbp-equity-legend {
+		display: grid;
+		gap: 8px;
+	}
+	.hbp-equity-formulas dd {
+		margin-left: 0;
+	}
+}
