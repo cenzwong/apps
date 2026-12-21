@@ -102,7 +102,7 @@ export function EquityLoanChart({
 					aria-label={`Mortgage interest saved ${money(interestSaved)}, extra government redemption ${money(extraRedemption)}, loan charges ${money(selected.equityCharges)}, net advantage ${money(selected.costDifference)} at ${assumptions.growthPct}% annual growth. Data table follows.`}
 				>
 					<title>Mortgage financing versus shared-equity redemption sensitivity</title>
-					{ticks.map((value, i) => (
+					{ticks.map((value) => (
 						<g key={value}>
 							<line x1={left} x2={right} y1={y(value)} y2={y(value)} stroke="var(--border)" strokeWidth="1" />
 							<text x={left - 12} y={y(value) + 4} textAnchor="end" fill="var(--muted-foreground)">{money(value)}</text>
@@ -144,7 +144,7 @@ export function EquityLoanChart({
 					<text x={(left + right) / 2} y="340" textAnchor="middle" fill="var(--muted-foreground)">Assumed annual property value change</text>
 				</svg>
 			</div>
-			<div className="hbp-equity-legend" role="group" aria-label="Chart legend">
+			<div className="hbp-equity-legend">
 				{lines.map((line) => (
 					<span key={line.key} className="hbp-equity-legend-item">
 						<span aria-hidden="true" style={{ display: "inline-block", width: 24, borderTop: `3px ${line.dash ? "dashed" : "solid"} ${line.color}`, flexShrink: 0 }} />
