@@ -384,9 +384,18 @@ test("advanced calculators use entered assumptions and display their results", a
 	await loan.getByLabel("Enable generic comparison").check();
 	await loan.getByLabel("Equity advance (% of price)").fill("20");
 	await loan.getByLabel("Redemption share of value (%)").fill("20");
+	await loan.getByLabel("Mortgage rate for this comparison (%)").fill("5");
+	await loan.getByLabel("Annual property value change (%)").fill("3");
+	await loan.getByLabel("Monthly mortgage overpayment (£)").fill("200");
+	await loan.getByLabel("One-off mortgage overpayment (£)").fill("1000");
+	await loan.getByLabel("One-off payment in month").fill("24");
+	await expect(loan.getByRole("heading", { name: "Equity loan · break-even chart" })).toBeVisible();
+	await expect(loan.getByRole("img", { name: /Mortgage interest saved/ })).toBeVisible();
 	await expect(
 		loan.getByRole("table", { name: "Same-horizon comparison" }),
 	).toBeVisible();
+	await loan.getByText("Calculation formulas and live figures").click();
+	await expect(loan.getByText(/Net = .*normal mortgage interest/)).toBeVisible();
 	const over = page.locator("section").filter({
 		has: page.getByRole("heading", {
 			name: "Overpayment and refix simulation",
