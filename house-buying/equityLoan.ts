@@ -14,6 +14,13 @@ export type EquityLoanAssumptions = {
 	growthPct: number;
 	upfrontFee: number;
 	segments: EquityLoanSegment[];
+	/** Optional comparison-only mortgage interest-rate override (percentage points). */
+	comparisonRatePct?: number;
+	/** Extra monthly mortgage principal payment, GBP pence; same for both options. */
+	monthlyOverpayment?: number;
+	/** One-off mortgage principal payment, GBP pence; same for both options. */
+	lumpOverpayment?: number;
+	lumpMonth?: number;
 };
 export const defaultEquityLoan: EquityLoanAssumptions = {
 	enabled: false,
@@ -44,6 +51,14 @@ export function validEquityLoan(x: unknown): x is EquityLoanAssumptions {
 		a.growthPct <= 100 &&
 		Number.isSafeInteger(a.upfrontFee) &&
 		a.upfrontFee >= 0 &&
+		(a.comparisonRatePct === undefined ||
+			(Number.isFinite(a.comparisonRatePct) &&
+				a.comparisonRatePct >= 0 && a.comparisonRatePct <= 100)) &&
+		[a.monthlyOverpayment, a.lumpOverpayment].every(
+			(v) => v === undefined || (Number.isSafeInteger(v) && v >= 0),
+		) &&
+		(a.lumpMonth === undefined ||
+			(Number.isInteger(a.lumpMonth) && a.lumpMonth >= 1 && a.lumpMonth <= 1200)) &&
 		Array.isArray(a.segments) &&
 		a.segments.length > 0 &&
 		a.segments.length <= 40 &&
@@ -66,6 +81,44 @@ export function validEquityLoan(x: unknown): x is EquityLoanAssumptions {
 		a.segments.some((s) => s.startMonth === 1)
 	);
 }
+/**
+ * Constant-rate mortgage, with voluntary overpayments used to reduce the term,
+ * never the contractual instalment. Both financing options receive the same
+ * requested extras; paid extras are capped by the remaining mortgage balance.
+ * Lender allowances, penalties and fees are intentionally excluded.
+ */
+function mortgageWithOverpayments(
+	principal: number,
+	rate: number,
+	term: number,
+	interestOnly: boolean,
+	horizon: number,
+	monthlyExtra: number,
+	lumpExtra: number,
+	lumpMonth: number,
+) {
+	const scheduledPayment = mortgage(principal, rate, term, interestOnly).payment;
+	const r = rate / 1200;
+	let balance = principal;
+	let interest = 0;
+	let payments = 0;
+	let extraPayments = 0;
+	for (let month = 1; month <= horizon; month++) {
+		if (balance <= 0) break;
+		const charge = balance * r;
+		const regular = interestOnly
+			? charge
+			: Math.min(balance + charge, scheduledPayment);
+		const principalPaid = interestOnly ? 0 : Math.min(balance, Math.max(0, regular - charge));
+		balance = Math.max(0, balance - principalPaid);
+		const extra = Math.min(balance, monthlyExtra + (month === lumpMonth ? lumpExtra : 0));
+		balance = Math.max(0, balance - extra);
+		interest += charge;
+		payments += regular;
+		extraPayments += extra;
+	}
+	return { interest, payments, extraPayments, balance };
+}
 /** Generic equity loan, interest on the original advance and fees paid monthly. */
 export function compareEquityLoan(
 	price: number,
@@ -80,13 +133,16 @@ export function compareEquityLoan(
 		return null;
 	const advance = Math.round((price * a.fractionPct) / 100);
 	if (advance > price - deposit || advance > loan) return null;
-	const baseline = mortgage(loan, rate, term, interestOnly).schedule;
-	const withEquity = mortgage(
-		loan - advance,
-		rate,
-		term,
-		interestOnly,
-	).schedule;
+	const effectiveRate = a.comparisonRatePct ?? rate;
+	const monthlyExtra = a.monthlyOverpayment ?? 0;
+	const lumpExtra = a.lumpOverpayment ?? 0;
+	const lumpMonth = a.lumpMonth ?? a.horizon;
+	const baseline = mortgageWithOverpayments(
+		loan, effectiveRate, term, interestOnly, a.horizon, monthlyExtra, lumpExtra, lumpMonth,
+	);
+	const withEquity = mortgageWithOverpayments(
+		loan - advance, effectiveRate, term, interestOnly, a.horizon, monthlyExtra, lumpExtra, lumpMonth,
+	);
 	let equityCharges = a.upfrontFee;
 	const segments = [...a.segments].sort((x, y) => x.startMonth - y.startMonth);
 	for (let month = 1; month <= a.horizon; month++) {
@@ -98,14 +154,10 @@ export function compareEquityLoan(
 				? 0
 				: (advance * segment.annualRate) / 1200);
 	}
-	const base = baseline.slice(0, a.horizon),
-		alt = withEquity.slice(0, a.horizon);
-	const sum = (items: typeof base, key: "payment" | "interest") =>
-		items.reduce((n, x) => n + x[key], 0);
 	const futureValue = price * (1 + a.growthPct / 100) ** (a.horizon / 12);
 	const redemption = (futureValue * a.redemptionPct) / 100;
-	const baseInterest = sum(base, "interest"),
-		equityMortgageInterest = sum(alt, "interest");
+	const baseInterest = baseline.interest,
+		equityMortgageInterest = withEquity.interest;
 	const equityCost =
 		equityMortgageInterest + equityCharges + redemption - advance;
 	const costDifference = baseInterest - equityCost;
@@ -135,9 +187,12 @@ export function compareEquityLoan(
 		equityCharges,
 		costDifference,
 		breakEvenGrowth,
-		basePayments: sum(base, "payment"),
-		equityPayments: sum(alt, "payment"),
-		baseBalance: base.at(-1)?.balance ?? loan,
-		equityBalance: alt.at(-1)?.balance ?? loan - advance,
+		basePayments: baseline.payments,
+		equityPayments: withEquity.payments,
+		baseExtraPayments: baseline.extraPayments,
+		equityExtraPayments: withEquity.extraPayments,
+		baseBalance: baseline.balance,
+		equityBalance: withEquity.balance,
+		effectiveRate,
 	};
 }
