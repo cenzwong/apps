@@ -1,4 +1,5 @@
 import { Button } from "../src/components/ui/button";
+import { EquityLoanChart } from "./EquityLoanChart";
 import {
 	compareEquityLoan,
 	defaultEquityLoan,
@@ -77,38 +78,38 @@ export function EquityLoanPanel({
 				i === index ? { ...segment, ...patch } : segment,
 			),
 		});
-	const growths = [...new Set([-5, 0, 5, 10, a.growthPct])].sort(
-		(x, y) => x - y,
-	);
-	const sensitivity = growths
-		.map((growth) => ({
-			growth,
-			result: compareEquityLoan(
-				price,
-				deposit,
-				loan,
-				rate,
-				term,
-				interestOnly,
-				{ ...a, growthPct: growth },
-			),
-		}))
-		.filter((x) => x.result !== null);
-	const values = sensitivity.map((x) => x.result!.costDifference);
-	const lo = Math.min(0, ...values),
-		hi = Math.max(1, ...values),
-		range = hi - lo || 1;
 	return (
 		<section className="hbp-panel">
 			<h3>Generic equity-loan comparison</h3>
 			<p>
-				This is a user-defined illustration, not a statement that any government
-				or other scheme is open or that you qualify. It assumes the equity
-				advance reduces the mortgage, interest is charged on the original
-				advance, fees are paid monthly, and redemption is a user-entered share
-				of the property’s future value. It does not model scheme-specific rules
-				or changing mortgage rates.
+				Compare the same property financed by a standard mortgage or a smaller
+				mortgage plus a shared-equity advance. The combined chart includes mortgage
+				interest savings, house-price-linked extra redemption, loan charges and
+				net advantage. Mortgage overpayments reduce principal in both options.
+				All figures are illustrations, not an eligibility assessment.
 			</p>
+			<Button
+				variant="outline"
+				onClick={() =>
+					change({
+						enabled: true,
+						fractionPct: 20,
+						redemptionPct: 20,
+						interestFreeMonths: 60,
+						horizon: Math.min(60, term),
+						growthPct: 3,
+						upfrontFee: 0,
+						segments: [
+							{ id: "yf-initial", startMonth: 1, annualRate: 0, monthlyFee: 0 },
+							{ id: "yf-sixth", startMonth: 61, annualRate: 1.5, monthlyFee: 0 },
+							{ id: "yf-seventh", startMonth: 73, annualRate: 3, monthlyFee: 0 },
+						],
+					})
+				}
+			>
+				Use Your First Home illustration (20% / 5 years)
+			</Button>
+			<p><small>Based on the published November 2026 outline for the forthcoming Your First Home scheme, not an approved offer. The official terms, participating properties and eligibility may change. <a href="https://www.gov.uk/government/publications/your-first-home/your-first-home" target="_blank" rel="noopener noreferrer">Government information</a>.</small></p>
 			<label className="hbp-check">
 				<input
 					type="checkbox"
@@ -137,6 +138,60 @@ export function EquityLoanPanel({
 						)}
 						{field("Upfront equity-loan fee (£)", "upfrontFee", true, "0.01")}
 					</div>
+					<div className="hbp-grid">
+						<label>
+							Mortgage rate for this comparison (%)
+							<input
+								type="number" min="0" max="100" step="0.25"
+								value={a.comparisonRatePct ?? rate}
+								onChange={(e) => change({ comparisonRatePct: Number(e.target.value) })}
+							/>
+							<input
+								aria-label="Adjust mortgage rate" type="range" min="0" max="10" step="0.25"
+								value={a.comparisonRatePct ?? rate}
+								onChange={(e) => change({ comparisonRatePct: Number(e.target.value) })}
+							/>
+						</label>
+						<label>
+							Adjust annual property growth (%)
+							<input
+								aria-label="Adjust annual property growth" type="range" min="-5" max="10" step="0.25"
+								value={a.growthPct}
+								onChange={(e) => change({ growthPct: Number(e.target.value) })}
+							/>
+						</label>
+						<label>
+							Monthly mortgage overpayment (£)
+							<input
+								type="number" min="0" step="25" value={(a.monthlyOverpayment ?? 0) / 100}
+								onChange={(e) => change({ monthlyOverpayment: Math.round(Number(e.target.value) * 100) })}
+							/>
+						</label>
+						<label>
+							One-off mortgage overpayment (£)
+							<input
+								type="number" min="0" step="100" value={(a.lumpOverpayment ?? 0) / 100}
+								onChange={(e) => change({ lumpOverpayment: Math.round(Number(e.target.value) * 100) })}
+							/>
+						</label>
+						<label>
+							One-off payment in month
+							<input
+								type="number" min="1" max="1200" step="1" value={a.lumpMonth ?? a.horizon}
+								onChange={(e) => change({ lumpMonth: Number(e.target.value) })}
+							/>
+						</label>
+					</div>
+					<p><small>Mortgage rate override applies to this comparison only. Both routes use the same requested extra repayments; if a mortgage is paid off early, payments are capped to its outstanding balance. Overpayment penalties and lender limits are excluded. Equity-loan redemption at the selected horizon is a separate payment, not a mortgage overpayment.</small></p>
+					<EquityLoanChart
+						price={price}
+						deposit={deposit}
+						loan={loan}
+						rate={rate}
+						term={term}
+						interestOnly={interestOnly}
+						assumptions={a}
+					/>
 					<h4>Interest and fee schedule</h4>
 					<p>
 						Rate segments apply from their start month until the next segment.
@@ -246,6 +301,11 @@ export function EquityLoanPanel({
 											<td>{money(result.equityMortgageInterest)}</td>
 										</tr>
 										<tr>
+											<th>Actual mortgage overpayments</th>
+											<td>{money(result.baseExtraPayments)}</td>
+											<td>{money(result.equityExtraPayments)}</td>
+										</tr>
+										<tr>
 											<th>Mortgage balance</th>
 											<td>{money(result.baseBalance)}</td>
 											<td>{money(result.equityBalance)}</td>
@@ -277,54 +337,7 @@ export function EquityLoanPanel({
 									: `Illustrative break-even annual growth: ${result.breakEvenGrowth.toFixed(2)}%.`}{" "}
 								Future values, charges and terms are uncertain.
 							</p>
-							{sensitivity.length > 1 && (
-								<>
-									<svg
-										viewBox="0 0 600 180"
-										className="hbp-chart"
-										role="img"
-										aria-label="Financing cost difference at several assumed annual property growth rates; values are in the table below"
-									>
-										<line
-											x1="30"
-											y1={150 - ((0 - lo) / range) * 120}
-											x2="570"
-											y2={150 - ((0 - lo) / range) * 120}
-											stroke="var(--border)"
-										/>
-										<polyline
-											fill="none"
-											stroke="var(--chart-1)"
-											strokeWidth="3"
-											points={sensitivity
-												.map(
-													(row, i) =>
-														`${30 + (i * 540) / (sensitivity.length - 1)},${150 - ((row.result!.costDifference - lo) / range) * 120}`,
-												)
-												.join(" ")}
-										/>
-									</svg>
-									<div className="hbp-table-scroll">
-										<table>
-											<caption>Growth sensitivity, not a forecast</caption>
-											<thead>
-												<tr>
-													<th>Annual value change</th>
-													<th>Cost difference</th>
-												</tr>
-											</thead>
-											<tbody>
-												{sensitivity.map((row) => (
-													<tr key={row.growth}>
-														<td>{row.growth}%</td>
-														<td>{money(row.result!.costDifference)}</td>
-													</tr>
-												))}
-											</tbody>
-										</table>
-									</div>
-								</>
-							)}
+
 						</>
 					) : (
 						<p>
