@@ -54,11 +54,11 @@ export function EquityLoanChart({
 	const selected = calculate(assumptions.growthPct);
 	if (!selected) return null;
 	const breakEven = selected.breakEvenGrowth;
-	const useBreakEven = breakEven !== null && Number.isFinite(breakEven) && breakEven > -30 && breakEven < 35;
-	const minGrowth = Math.min(-5, assumptions.growthPct - 1, useBreakEven ? breakEven! - 1 : 0);
-	const maxGrowth = Math.max(10, assumptions.growthPct + 1, useBreakEven ? breakEven! + 1 : 0);
+	const plottedBreakEven = breakEven !== null && Number.isFinite(breakEven) && breakEven > -30 && breakEven < 35 ? breakEven : undefined;
+	const minGrowth = Math.min(-5, assumptions.growthPct - 1, plottedBreakEven === undefined ? 0 : plottedBreakEven - 1);
+	const maxGrowth = Math.max(10, assumptions.growthPct + 1, plottedBreakEven === undefined ? 0 : plottedBreakEven + 1);
 	const gridGrowths = Array.from({ length: 41 }, (_, i) => minGrowth + (i / 40) * (maxGrowth - minGrowth));
-	const growths = [...new Set([...gridGrowths, assumptions.growthPct, ...(useBreakEven ? [breakEven!] : [])])].sort((a, b) => a - b);
+	const growths = [...new Set([...gridGrowths, assumptions.growthPct, ...(plottedBreakEven === undefined ? [] : [plottedBreakEven])])].sort((a, b) => a - b);
 	const rows: Row[] = growths.flatMap((growth) => {
 		const result = calculate(growth);
 		return result ? [{ growth, result }] : [];
@@ -91,12 +91,12 @@ export function EquityLoanChart({
 		<ChartPanel
 			title="Equity loan · break-even chart"
 			description="Same house and deposit, same assumed mortgage rate and voluntary overpayments. Change the inputs above to update all four lines. Positive net advantage favours the equity-loan route."
-			summary={`At ${assumptions.growthPct.toFixed(1)}% annual house-price change, the ${assumptions.horizon / 12}-year net ${selected.costDifference >= 0 ? "saving" : "extra cost"} is ${money(Math.abs(selected.costDifference))}. Break-even annual growth: ${breakEven === null ? "not available" : `${breakEven.toFixed(2)}%`}.`}
+			summary={`At ${assumptions.growthPct.toFixed(1)}% annual house-price change, the ${(assumptions.horizon / 12).toFixed(1)}-year net ${selected.costDifference >= 0 ? "saving" : "extra cost"} is ${money(Math.abs(selected.costDifference))}. Break-even annual growth: ${breakEven === null ? "not available" : `${breakEven.toFixed(2)}%`}.`}
 		>
-			<div style={{ overflowX: "hidden", minWidth: 0 }}>
+			<div style={{ overflowX: "auto", minWidth: 0 }}>
 				<svg
 					className="hbp-chart"
-					style={{ width: "100%", maxWidth: "100%", height: "auto" }}
+					style={{ width: "100%", minWidth: "640px", maxWidth: "100%", height: "auto" }}
 					viewBox="0 0 840 344"
 					role="img"
 					aria-label={`Mortgage interest saved ${money(interestSaved)}, extra government redemption ${money(extraRedemption)}, loan charges ${money(selected.equityCharges)}, net advantage ${money(selected.costDifference)} at ${assumptions.growthPct}% annual growth. Data table follows.`}
@@ -129,10 +129,10 @@ export function EquityLoanChart({
 							points={rows.map((row) => `${x(row.growth)},${y(amount(row.result, line.key))}`).join(" ")}
 						/>
 					))}
-					{useBreakEven && (
+					{plottedBreakEven !== undefined && (
 						<g>
-							<line x1={x(breakEven!)} x2={x(breakEven!)} y1={top} y2={bottom} stroke="var(--muted-foreground)" strokeDasharray="5 5" />
-							<text x={x(breakEven!)} y={top - 6} textAnchor="middle" fill="var(--muted-foreground)">Break even</text>
+							<line x1={x(plottedBreakEven)} x2={x(plottedBreakEven)} y1={top} y2={bottom} stroke="var(--muted-foreground)" strokeDasharray="5 5" />
+							<text x={x(plottedBreakEven)} y={top - 6} textAnchor="middle" fill="var(--muted-foreground)">Break even</text>
 						</g>
 					)}
 					<line x1={selectedGrowthX} x2={selectedGrowthX} y1={top} y2={bottom} stroke="var(--primary)" strokeDasharray="3 4" />
